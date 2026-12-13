@@ -114,6 +114,9 @@
     <ClInclude Include="shaders\primitives\torus.h">
       <Filter>Resource Files\primitives</Filter>
     </ClInclude>
+    <ClInclude Include="shaders\constants.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
