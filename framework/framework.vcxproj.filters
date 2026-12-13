@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Resource Files\primitives">
+      <UniqueIdentifier>{66b291aa-a7f5-494f-af7a-538750e69477}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="alignedAllocator.h">
@@ -77,6 +80,39 @@
     </ClInclude>
     <ClInclude Include="shaders\minmax.h">
       <Filter>Resource Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\box.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\capsule.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\cone.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\cylinder.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\hexagon.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\octahedron.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\roundedBox.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\roundedCone.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\sphere.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\sphere4.h">
+      <Filter>Resource Files\primitives</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\primitives\torus.h">
+      <Filter>Resource Files\primitives</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
