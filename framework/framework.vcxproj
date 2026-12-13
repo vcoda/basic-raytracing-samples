@@ -90,6 +90,17 @@
     <ClInclude Include="shaders\derivatives.h" />
     <ClInclude Include="shaders\interpolate.h" />
     <ClInclude Include="shaders\minmax.h" />
+    <ClInclude Include="shaders\primitives\box.h" />
+    <ClInclude Include="shaders\primitives\capsule.h" />
+    <ClInclude Include="shaders\primitives\cone.h" />
+    <ClInclude Include="shaders\primitives\cylinder.h" />
+    <ClInclude Include="shaders\primitives\hexagon.h" />
+    <ClInclude Include="shaders\primitives\octahedron.h" />
+    <ClInclude Include="shaders\primitives\roundedBox.h" />
+    <ClInclude Include="shaders\primitives\roundedCone.h" />
+    <ClInclude Include="shaders\primitives\sphere.h" />
+    <ClInclude Include="shaders\primitives\sphere4.h" />
+    <ClInclude Include="shaders\primitives\torus.h" />
     <ClInclude Include="shaders\sRGB.h" />
     <ClInclude Include="shaders\triangleAttribs.h" />
     <ClInclude Include="timer.h" />
