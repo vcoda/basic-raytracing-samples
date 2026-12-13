@@ -75,6 +75,9 @@
     <ClInclude Include="shaders\derivatives.h">
       <Filter>Resource Files</Filter>
     </ClInclude>
+    <ClInclude Include="shaders\minmax.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
