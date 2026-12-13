@@ -49,3 +49,18 @@ bool roundedBoxIntersection(vec3 ro, vec3 rd, float rayTmax,
     roundedEdge(ro.zxy, rd.zxy, dd.zxy, oo.zxy, od.zxy, rr, size, t); // Z
     return t < rayTmax;
 }
+
+vec3 roundedBoxNormal(vec3 p, float size)
+{
+    return sign(p) * normalize(max(abs(p) - size, 0));
+}
+
+vec2 roundedBoxTexCoord(vec3 p, vec3 n)
+{
+    vec3 a = abs(n);
+    if (a.x >= max(a.y, a.z))
+        return .5 * vec2(-sign(n.x) * p.z, p.y) + .5;
+    if (a.y >= a.z)
+        return .5 * vec2(p.x, -sign(n.y) * p.z) + .5;
+    return .5 * vec2(sign(n.z) * p.x, p.y) + .5;
+}

@@ -1,3 +1,5 @@
+#include "../constants.h"
+
 bool sphere4Intersection(vec3 ro, vec3 rd, out float t)
 {
     vec3 rd2 = rd * rd;
@@ -25,4 +27,17 @@ bool sphere4Intersection(vec3 ro, vec3 rd, out float t)
     float root = sqrt(max(fma(r2, invR, -v.x), 0.));
     t = fma(-c1, invR, -root) - k3;
     return true;
+}
+
+vec3 sphere4Normal(vec3 p)
+{
+    return normalize(p * p * p);
+}
+
+vec2 sphere4TexCoord(vec3 p)
+{
+    float u = bool(dot(p.xz, p.xz)) ?
+        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    float v = acos(clamp(p.y / length(p), -1., 1.)) * InvPi;
+    return vec2(u, v);
 }

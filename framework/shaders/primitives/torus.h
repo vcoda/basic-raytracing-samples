@@ -1,6 +1,7 @@
 // Based on implementation of stable torus intersection by Henrik Dick.
 // https://www.shadertoy.com/view/3XdyRj
 
+#include "../constants.h"
 #define TORUS_CULL
 
 // Solve the monic cubic z^3 + a1*z^2 + a2*z + a3 = 0.
@@ -166,4 +167,17 @@ bool torusIntersection(vec3 ro, vec3 rd, float tmin, float tmax, vec2 tor,
     // tmax doubles as the miss sentinel and the exclusive upper bound.
     t = min(t0, t1);
     return t < tmax;
+}
+
+vec3 torusNormal(vec3 p, float majorRadius)
+{
+    return p - vec3(p.x, 0, p.z) * (majorRadius / length(p.xz));
+}
+
+vec2 torusTexCoord(vec3 p, float majorRadius)
+{
+    float u = bool(dot(p.xz, p.xz)) ?
+        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    float v = atan(p.y, length(p.xz) - majorRadius) * InvTwoPi + .5;
+    return vec2(u, v);
 }

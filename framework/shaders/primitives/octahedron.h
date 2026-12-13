@@ -1,3 +1,4 @@
+#include "../constants.h"
 #include "../minmax.h"
 
 bool octahedronIntersection(vec3 ro, vec3 rd, out float t)
@@ -12,4 +13,17 @@ bool octahedronIntersection(vec3 ro, vec3 rd, out float t)
     vec4 tmax = fma(-o, m,  k);
     t = max(max3(tmin.xyz), tmin.w);
     return t <= min(min3(tmax.xyz), tmax.w);
+}
+
+vec3 octahedronNormal(vec3 p)
+{
+    return sign(p);
+}
+
+vec2 octahedronTexCoord(vec3 p)
+{
+    p = abs(p);
+    float u = fma(p.x - p.z, .5, .5);
+    float v = p.y * SqrtThree * .5;
+    return vec2(u, v);
 }

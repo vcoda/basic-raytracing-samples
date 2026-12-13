@@ -1,4 +1,6 @@
-bool capsuleIntersection(vec3 ro, vec3 rd, float r, float hh, 
+#include "../constants.h"
+
+bool capsuleIntersection(vec3 ro, vec3 rd, float r, float hh,
     out float t)
 {
     float a = dot(rd.xz, rd.xz);
@@ -20,4 +22,19 @@ bool capsuleIntersection(vec3 ro, vec3 rd, float r, float hh,
         return false;
     t = (-b - sqrt(d)) / a;
     return true;
+}
+
+vec3 capsuleNormal(vec3 p, float hh)
+{
+    return normalize(p - vec3(0, clamp(p.y, -hh, hh), 0));
+}
+
+vec2 capsuleTexCoord(vec3 p, vec3 n, float r, float hh)
+{
+    float y = clamp(p.y, -hh, hh);
+    float a = asin(clamp(n.y, -1., 1.));
+    float v = (y + hh + r * (HalfPi + a)) / (2 * hh + Pi * r);
+    float u = bool(dot(p.xz, p.xz)) ?
+        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    return vec2(u, v);
 }
