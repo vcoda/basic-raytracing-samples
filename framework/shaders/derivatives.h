@@ -4,20 +4,19 @@
 // https://iquilezles.org/articles/filteringrm/
 void dPdxy(vec3 rdx, vec3 rdy, vec3 n, out vec3 dpdx, out vec3 dpdy)
 {
-    vec3 rd = gl_WorldRayDirectionEXT;
-    float NdD = dot(n, rd);
-    dpdx = gl_HitTEXT * (rdx * NdD / dot(rdx, n) - rd);
-    dpdy = gl_HitTEXT * (rdy * NdD / dot(rdy, n) - rd);
+    float NdD = dot(n, gl_ObjectRayDirectionEXT);
+    dpdx = (rdx * NdD / dot(rdx, n) - gl_ObjectRayDirectionEXT) * gl_HitTEXT;
+    dpdy = (rdy * NdD / dot(rdy, n) - gl_ObjectRayDirectionEXT) * gl_HitTEXT;
 }
 
 void dPdxyOrtho(vec3 rox, vec3 roy, vec3 n, out vec3 dpdx, out vec3 dpdy)
 {
-    vec3 rdx = gl_WorldRayOriginEXT - rox;
-    vec3 rdy = gl_WorldRayOriginEXT - roy;
-    vec3 rd = gl_WorldRayDirectionEXT;
+    vec3 dx = rox - gl_ObjectRayOriginEXT;
+    vec3 dy = roy - gl_ObjectRayOriginEXT;
+    vec3 rd = gl_ObjectRayDirectionEXT;
     rd /= dot(rd, n);
-    dpdx = rdx - rd * dot(rdx, n);
-    dpdy = rdy - rd * dot(rdy, n);
+    dpdx = dx - rd * dot(dx, n);
+    dpdy = dy - rd * dot(dy, n);
 }
 
 mat3x3 jacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
