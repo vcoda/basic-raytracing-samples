@@ -4,6 +4,7 @@
 #include "constants.h"
 
 // https://iquilezles.org/articles/filteringrm/
+// dP = t * (D' * dot(N,D)/dot(N,D') - D)
 void dPdxy(vec3 rdx, vec3 rdy, vec3 n, out vec3 dpdx, out vec3 dpdy)
 {
     float NdD = dot(n, gl_ObjectRayDirectionEXT);
@@ -11,6 +12,7 @@ void dPdxy(vec3 rdx, vec3 rdy, vec3 n, out vec3 dpdx, out vec3 dpdy)
     dpdy = (rdy * NdD / dot(rdy, n) - gl_ObjectRayDirectionEXT) * gl_HitTEXT;
 }
 
+// dP = dO - D * dot(N,dO)/dot(N,D)
 void dPdxyOrtho(vec3 rox, vec3 roy, vec3 n, out vec3 dpdx, out vec3 dpdy)
 {
     vec3 dx = rox - gl_ObjectRayOriginEXT;
@@ -21,6 +23,7 @@ void dPdxyOrtho(vec3 rox, vec3 roy, vec3 n, out vec3 dpdx, out vec3 dpdy)
     dpdy = dy - rd * dot(dy, n);
 }
 
+// J = [dP/du, dP/dv, cross(dP/du, dP/dv)]
 mat3x3 jacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
 {
     float det = duv1.x * duv2.y - duv1.y * duv2.x;
@@ -44,6 +47,8 @@ mat3x2 inverseJacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
     return invJTJ * JT;
 }
 
+// p = sqrt(nx^2 + nz^2)
+// J^+ = [du,dv]^T / (Pi*r*rho)
 mat3x2 sphericalInverseJacobian(vec3 n, float r, bool mercatorProjection)
 {
     float rhoSq = dot(n.xz, n.xz);
@@ -173,6 +178,7 @@ mat3x2 capsuleInverseJacobian(vec3 p, vec3 n, float halfHeight, float radius)
     return meridionalInverseJacobian(p, n, 2 * halfHeight + Pi * radius);
 }
 
+// J_tan^+ = J^+ * (I - n * n^T), |n| = 1
 mat3x2 tangentInverseJacobian(mat3x2 invJ, vec3 n)
 {
     return invJ - outerProduct(invJ * n, n);
