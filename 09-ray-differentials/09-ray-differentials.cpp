@@ -258,8 +258,9 @@ public:
     {
         const std::vector<magma::RayTracingShaderGroup> shaderGroups{
             magma::GeneralRayTracingShaderGroup(0),
-            magma::TrianglesHitRayTracingShaderGroup(1),
-            magma::GeneralRayTracingShaderGroup(2)
+            magma::GeneralRayTracingShaderGroup(1),
+            magma::TrianglesHitRayTracingShaderGroup(2)
+            
         };
         auto layout = std::unique_ptr<magma::PipelineLayout>(new magma::PipelineLayout(
             {
@@ -268,7 +269,7 @@ public:
             }, hostAllocator));
         constexpr uint32_t maxRecursionDepth = 1;
         pipeline = std::unique_ptr<magma::RayTracingPipeline>(new RayTracingPipeline(device,
-            {"trace", "hit", "miss"}, shaderGroups, maxRecursionDepth,
+            {"trace", "miss", "hit"}, shaderGroups, maxRecursionDepth,
             std::move(layout), hostAllocator));
         shaderBindingTable.build(pipeline, cmdBufferCopy, allocator);
     }
