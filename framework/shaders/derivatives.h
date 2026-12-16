@@ -173,7 +173,7 @@ mat3x2 meridionalInverseJacobian(vec3 p, vec3 n, float meridian)
     return transpose(mat2x3(du, dv));
 }
 
-mat3x2 capsuleInverseJacobian(vec3 p, vec3 n, float halfHeight, float radius)
+mat3x2 capsuleInverseJacobian(vec3 p, vec3 n, float radius, float halfHeight)
 {
     return meridionalInverseJacobian(p, n, 2 * halfHeight + Pi * radius);
 }
