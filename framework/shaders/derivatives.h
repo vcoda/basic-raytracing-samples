@@ -184,4 +184,15 @@ mat3x2 tangentInverseJacobian(mat3x2 invJ, vec3 n)
     return invJ - outerProduct(invJ * n, n);
 }
 
+void calcTriangleDifferentials(vec3 p0, vec3 p1, vec3 p2,
+     vec2 uv0, vec2 uv1, vec2 uv2,
+     out vec3 dp1, out vec3 dp2,
+     out vec2 duv1, out vec2 duv2)
+ {
+     dp1 = p1 - p0;
+     dp2 = p2 - p0;
+     duv1 = uv1 - uv0;
+     duv2 = uv2 - uv0;
+ }
+
 #endif // derivatives_h
