@@ -119,9 +119,9 @@ mat3x2 cylindricalInverseJacobian(vec3 p, float height)
     return transpose(mat2x3(du, dv));
 }
 
-mat3x2 capInverseJacobian(vec3 n, float r)
+mat3x2 capInverseJacobian(vec3 n, float radius)
 {   // inverse diameter
-    float d = .5/r;
+    float d = .5/radius;
     return mat3x2(
         d, 0,
         0, 0,
