@@ -138,7 +138,7 @@ mat3x2 conicalInverseJacobian(vec3 p, float bottomRadius, float topRadius, float
     return transpose(mat2x3(du, dv));
 }
 
-mat3x2 cappedConeInverseJacobian(vec3 p, vec3 n, float bottomRadius, float topRadius, float height)
+mat3x2 cappedConicalInverseJacobian(vec3 p, vec3 n, float bottomRadius, float topRadius, float height)
 {
     if (dot(n.xz, n.xz) == 0.)
         return capInverseJacobian(n, n.y > 0. ? topRadius : bottomRadius);
