@@ -100,11 +100,11 @@ mat3x2 octahedralInverseJacobian(vec3 n)
         0, sign(n.z));
 }
 
-mat3x2 cylindricalInverseJacobian(vec3 p, float height)
+mat3x2 cylindricalInverseJacobian(vec3 p)
 {
     float rhoSq = dot(p.xz, p.xz);
     vec3 du = vec3(-p.z, 0, p.x) * (InvTwoPi / rhoSq);
-    vec3 dv = vec3(0, 1/height, 0);
+    vec3 dv = vec3(0, .5, 0);
     return transpose(mat2x3(du, dv));
 }
 
