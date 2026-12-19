@@ -47,9 +47,9 @@ mat3x2 inverseJacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
     return invJTJ * JT;
 }
 
-// p = sqrt(nx^2 + nz^2)
-// J^+ = [du,dv]^T / (Pi*r*rho)
-mat3x2 sphericalInverseJacobian(vec3 n, float r, bool mercatorProjection)
+// rho = sqrt(nx^2 + nz^2)
+// J^+ = [du,dv]^T / (Pi*rho)
+mat3x2 sphericalInverseJacobian(vec3 n, bool mercatorProjection)
 {
     float rhoSq = dot(n.xz, n.xz);
     float invRho = inversesqrt(rhoSq);
@@ -58,18 +58,7 @@ mat3x2 sphericalInverseJacobian(vec3 n, float r, bool mercatorProjection)
     vec3 dv = vec3(n.x * n.y, -rhoSq, n.y * n.z);
     if (mercatorProjection)
         dv *= invRho2;
-    return transpose(mat2x3(du, dv)) * (InvPi * invRho / r);
-}
-
-mat3x2 ellipsoidalInverseJacobian(vec3 p, vec3 radii, bool mercatorProjection)
-{
-    vec3 invRadii = 1/radii;
-    vec3 n = p * invRadii;
-    mat3x2 invJ = sphericalInverseJacobian(n, 1., mercatorProjection);
-    return mat3x2(
-        invJ[0] * invRadii.x,
-        invJ[1] * invRadii.y,
-        invJ[2] * invRadii.z);
+    return transpose(mat2x3(du, dv)) * (InvPi * invRho);
 }
 
 mat3x2 sphere4InverseJacobian(vec3 p)
