@@ -111,19 +111,21 @@ mat3x2 cylindricalInverseJacobian(vec3 p)
 }
 
 mat3x2 capInverseJacobian(vec3 n, float radius)
-{   // inverse diameter
-    float d = .5/radius;
+{
+    if (radius == 0)
+        return mat3x2(0);
+    float d = .5/radius; // inverse diameter
     return mat3x2(
         d, 0,
         0, 0,
         0, -sign(n.y) * d);
 }
 
-mat3x2 cappedCylinderInverseJacobian(vec3 p, vec3 n, float radius, float height)
+mat3x2 cappedCylindricalInverseJacobian(vec3 p, vec3 n)
 {
     if (abs(n.y) > .5)
-        return capInverseJacobian(n, radius);
-    return cylindricalInverseJacobian(p, height);
+        return capInverseJacobian(n, 1.);
+    return cylindricalInverseJacobian(p);
 }
 
 mat3x2 conicalInverseJacobian(vec3 p, float bottomRadius, float topRadius, float height)
