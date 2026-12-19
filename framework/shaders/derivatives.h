@@ -166,9 +166,9 @@ mat3x2 meridionalInverseJacobian(vec3 p, vec3 n, float meridian)
     return transpose(mat2x3(du, dv));
 }
 
-mat3x2 capsuleInverseJacobian(vec3 p, vec3 n, float radius, float halfHeight)
+mat3x2 capsuleInverseJacobian(vec3 p, vec3 n, float radius, float height)
 {
-    return meridionalInverseJacobian(p, n, 2 * halfHeight + Pi * radius);
+    return meridionalInverseJacobian(p, n, height + Pi * radius);
 }
 
 // J_tan^+ = J^+ * (I - n * n^T), |n| = 1
