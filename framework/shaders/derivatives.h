@@ -93,11 +93,13 @@ mat3x2 hexagonalInverseJacobian(vec3 n)
 }
 
 mat3x2 octahedralInverseJacobian(vec3 n)
-{
+{   // project the UV gradients onto the triangular face
+    vec3 sn = sign(n);
+    float k = SqrtThree / 6.;
     return mat3x2(
-        sign(n.x), 0,
-        0,         0,
-        0, sign(n.z));
+         .5 * sn.x, -k * sn.x,
+         0,         2 * k * sn.y,
+        -.5 * sn.z, -k * sn.z);
 }
 
 mat3x2 cylindricalInverseJacobian(vec3 p)
