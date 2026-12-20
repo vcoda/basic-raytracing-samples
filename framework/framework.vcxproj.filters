@@ -16,6 +16,9 @@
     <Filter Include="Resource Files\primitives">
       <UniqueIdentifier>{66b291aa-a7f5-494f-af7a-538750e69477}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\differentials">
+      <UniqueIdentifier>{2be35af9-dbb9-47c1-b9f4-5d0e39dbb58d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="alignedAllocator.h">
@@ -119,6 +122,18 @@
     </ClInclude>
     <ClInclude Include="shaders\textureGrad.h">
       <Filter>Resource Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\differentials\differentials.h">
+      <Filter>Resource Files\differentials</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\differentials\payload.h">
+      <Filter>Resource Files\differentials</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\differentials\primaryRay.h">
+      <Filter>Resource Files\differentials</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\differentials\textureGrad.h">
+      <Filter>Resource Files\differentials</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -88,6 +88,10 @@
     <ClInclude Include="shaders\brdf.h" />
     <ClInclude Include="shaders\constants.h" />
     <ClInclude Include="shaders\derivatives.h" />
+    <ClInclude Include="shaders\differentials\differentials.h" />
+    <ClInclude Include="shaders\differentials\payload.h" />
+    <ClInclude Include="shaders\differentials\primaryRay.h" />
+    <ClInclude Include="shaders\differentials\textureGrad.h" />
     <ClInclude Include="shaders\interpolate.h" />
     <ClInclude Include="shaders\minmax.h" />
     <ClInclude Include="shaders\primitives\box.h" />
