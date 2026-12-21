@@ -6,6 +6,12 @@
 
 #include "payload.h"
 
+// V = dP + t*dD
+vec3 positionDifferential(vec3 dP, vec3 dD, float t)
+{
+    return fma(dD, vec3(t), dP);
+}
+
 // Section 3.1.1, Eqs. (10), (12) - transfer
 // dP = V - D * (N.V)/(N.D)
 vec3 transferDifferential(vec3 V, vec3 N, vec3 D)
@@ -16,7 +22,7 @@ vec3 transferDifferential(vec3 V, vec3 N, vec3 D)
 
 vec3 transferDifferential(vec3 dP, vec3 dD, vec3 N, vec3 D, float t)
 {
-    vec3 V = fma(dD, vec3(t), dP);
+    vec3 V = positionDifferential(dP, dD, t);
     return transferDifferential(V, N, D);
 }
 
@@ -42,6 +48,15 @@ vec3 refractDifferential(vec3 dD, vec3 dN, vec3 N, vec3 D, vec3 Dprime, float et
     float mu = eta * DN - DprimeN;
     float dMu = (eta - eta * eta * DN / DprimeN) * dDotDN;
     return eta * dD - (mu * dN + dMu * N);
+}
+
+void transferRayDifferentials(inout RayDifferentials rd, vec3 N)
+{
+    mat3 worldToObject = mat3(gl_WorldToObjectEXT);
+    vec3 Vx = worldToObject * positionDifferential(rd.dPdx, rd.dDdx, gl_HitTEXT);
+    vec3 Vy = worldToObject * positionDifferential(rd.dPdy, rd.dDdy, gl_HitTEXT);
+    rd.dPdx = transferDifferential(Vx, N, gl_ObjectRayDirectionEXT);
+    rd.dPdy = transferDifferential(Vy, N, gl_ObjectRayDirectionEXT);
 }
 
 void reflectRayDifferentials(inout RayDifferentials rd, vec3 N, mat3 normalJ, float bias)
