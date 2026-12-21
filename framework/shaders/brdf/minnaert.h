@@ -8,11 +8,9 @@ vec3 minnaert(vec3 N, vec3 L, vec3 V,
     vec3 Kd, vec3 Id,
     float k, float shadow)
 {
-    float NdL = dot(N, L);
-    float NdV = dot(N, V);
-    if ((NdL <= 0) || (NdV <= 0))
-        return Ka * Ia;
-    vec3 fr = Kd * pow(NdL * NdV, k - 1) / Pi;
-    vec3 Ld = fr * Id * NdL;
+    float NdL = max(dot(N, L), 0);
+    float NdV = max(dot(N, V), 0);
+    vec3 fr = Kd * InvPi * pow(max(NdL * NdV, 1e-6), k - 1);
+    vec3 Ld = fr * Id * NdL * float(NdV > 0);
     return Ld * shadow + Ka * Ia;
 }
