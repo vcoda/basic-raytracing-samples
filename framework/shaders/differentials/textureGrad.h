@@ -13,9 +13,9 @@ vec4 texture2DGrad(sampler2D image, vec2 uv, vec3 N,
     vec3 Vy = worldToObject * fma(rd.dDdy, vec3(gl_HitTEXT), rd.dPdy);
     vec3 dPdx = transferDifferential(Vx, N, gl_ObjectRayDirectionEXT);
     vec3 dPdy = transferDifferential(Vy, N, gl_ObjectRayDirectionEXT);
-    vec3 dTdx = invJ * dPdx;
-    vec3 dTdy = invJ * dPdy;
-    return textureGrad(image, direction, dTdx, dTdy);
+    vec2 dTdx = invJ * dPdx;
+    vec2 dTdy = invJ * dPdy;
+    return textureGrad(image, uv, dTdx, dTdy);
 }
 
 vec4 textureCubeGrad(samplerCube image, vec3 D, vec3 N,
