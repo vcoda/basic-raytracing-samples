@@ -1,0 +1,71 @@
+#ifndef ndf_h
+#define ndf_h
+
+#include "constants.h"
+
+// Walter et al. (2007), Eq. (30).
+// p = 2/m^2 - 2; D = (p+2)/(2*pi) * (N.H)^p
+float blinnPhongNDF(vec3 N, vec3 H, float m)
+{
+    float NdH = min(dot(N, H), 1);
+    if (NdH <= 0)
+        return 0;
+    float p = 2/(m * m) - 2;
+    return (p + 2) / TwoPi * pow(NdH, p);
+}
+
+// Torrance-Sparrow Gaussian NDF (1967), Eq. (5).
+// D = c * exp(-(acos(N.H)/m)^2)
+// c - roughness-dependent normalization factor.
+float gaussianNDF(vec3 N, vec3 H, float m, float c)
+{
+    float NdH = min(dot(N, H), 1);
+    if (NdH <= 0)
+        return 0;
+    float x = acos(NdH)/m;
+    return c * exp(-x * x);
+}
+
+// c(m) = 1/(pi*m * integral exp(-t^2)*sin(2*m*t) dt).
+float gaussianNDFNormalization(float m)
+{
+    const float nodes[8] = float[8](
+        .0950125098, .2816035508, .4580167777, .6178762444,
+        .7554044084, .8656312024, .9445750231, .9894009350);
+    const float weights[8] = float[8](
+        .1894506105, .1826034150, .1691565194, .1495959888,
+        .1246289713, .0951585117, .0622535239, .0271524594);
+    float h = .5 * min(Pi / (2 * m), 6);
+    float sum = 0;
+    for (int i = 0; i < 8; ++i)
+    {
+        vec2 t = h * (1 + vec2(-nodes[i], nodes[i]));
+        vec2 f = exp(-t * t) * sin(2 * m * t);
+        sum = fma(weights[i], f.x + f.y, sum);
+    }
+    return 1/(Pi * m * h * sum);
+}
+
+// Angular Gaussian:
+// D = c(m)*exp(-(theta/m)^2).
+float gaussianNDF(vec3 N, vec3 H, float m)
+{
+    float c = gaussianNDFNormalization(m);
+    return gaussianNDF(N, H, m, c);
+}
+
+// Beckmann; Walter et al. (2007), Eq. (25).
+// D = exp(((N.H)^2-1)/(m^2*(N.H)^2))/(pi*m^2*(N.H)^4)
+float beckmannNDF(vec3 N, vec3 H, float m)
+{
+    float NdH = min(dot(N, H), 1);
+    if (NdH <= 0)
+        return 0;
+    NdH = max(NdH, 1e-3);
+    float NdH2 = NdH * NdH;
+    float m2NdH2 = m * m * NdH2;
+    float e = exp((NdH2 - 1) / m2NdH2);
+    return e / (Pi * m2NdH2 * NdH2);
+}
+
+#endif // ndf_h

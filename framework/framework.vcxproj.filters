@@ -19,6 +19,9 @@
     <Filter Include="Resource Files\differentials">
       <UniqueIdentifier>{2be35af9-dbb9-47c1-b9f4-5d0e39dbb58d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\brdf">
+      <UniqueIdentifier>{5ffc1756-b01e-43a4-af53-2f4c23bf5cb3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="alignedAllocator.h">
@@ -134,6 +137,36 @@
     </ClInclude>
     <ClInclude Include="shaders\differentials\textureGrad.h">
       <Filter>Resource Files\differentials</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\phong.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\blinnPhong.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\orenNayar.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\ward.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\ndf.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\minnaert.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\geometric.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\cookTorrance.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\diffuse.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\brdf\fresnel.h">
+      <Filter>Resource Files\brdf</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

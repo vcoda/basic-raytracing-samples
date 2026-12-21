@@ -86,6 +86,15 @@
     <ClInclude Include="rayTracingPipeline.h" />
     <ClInclude Include="shaderReflectionFactory.h" />
     <ClInclude Include="shaders\brdf.h" />
+    <ClInclude Include="shaders\brdf\blinnPhong.h" />
+    <ClInclude Include="shaders\brdf\cookTorrance.h" />
+    <ClInclude Include="shaders\brdf\diffuse.h" />
+    <ClInclude Include="shaders\brdf\geometric.h" />
+    <ClInclude Include="shaders\brdf\minnaert.h" />
+    <ClInclude Include="shaders\brdf\orenNayar.h" />
+    <ClInclude Include="shaders\brdf\phong.h" />
+    <ClInclude Include="shaders\brdf\fresnel.h" />
+    <ClInclude Include="shaders\brdf\ward.h" />
     <ClInclude Include="shaders\constants.h" />
     <ClInclude Include="shaders\derivatives.h" />
     <ClInclude Include="shaders\differentials\differentials.h" />
@@ -94,6 +103,7 @@
     <ClInclude Include="shaders\differentials\textureGrad.h" />
     <ClInclude Include="shaders\interpolate.h" />
     <ClInclude Include="shaders\minmax.h" />
+    <ClInclude Include="shaders\ndf.h" />
     <ClInclude Include="shaders\primitives\box.h" />
     <ClInclude Include="shaders\primitives\capsule.h" />
     <ClInclude Include="shaders\primitives\cone.h" />
