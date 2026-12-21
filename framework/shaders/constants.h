@@ -7,6 +7,7 @@ const float FourPi = 12.566371;
 const float HalfPi = 1.5707964;
 const float QuarterPi = 0.7853982;
 const float InvPi = 0.31830987;
+const float TwoDivPi = 0.63661975;
 const float InvTwoPi = 0.15915494;
 const float InvFourPi = 0.07957747;
 const float InvHalfPi = 0.63661975;
