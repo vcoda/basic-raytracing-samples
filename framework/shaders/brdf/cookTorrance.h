@@ -49,7 +49,7 @@ vec3 cookTorrance(vec3 N, vec3 L, vec3 V,
 #if defined(FD_LAMBERT)
     vec3 fd = albedo * InvPi;
 #elif defined(FD_LAMBERT_FRESNEL)
-    vec3 fd = albedo * InvPi * (1. - F);
+    vec3 fd = albedo * InvPi * (1 - F);
 #elif defined(FD_ASHIKHMIN_SHIRLEY)
     vec3 fd = ashikhminShirleyDiffuse(albedo, F0, NdL, NdV);
 #elif defined(FD_OREN_NAYAR)

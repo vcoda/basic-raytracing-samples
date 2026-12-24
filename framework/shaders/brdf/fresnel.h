@@ -45,7 +45,7 @@ vec3 fresnelCookTorrance(vec3 F0, float HdV)
 // Rs = (c-g)/(c+g), Rp = (eta^2*c-g)/(eta^2*c+g)
 float fresnelDielectric(float eta, float HdV)
 {
-    float g = sqrt(max(fma(eta - 1, eta + 1., HdV * HdV), 0));
+    float g = sqrt(max(fma(eta - 1, eta + 1, HdV * HdV), 0));
     float c = eta * eta * HdV;
     float Rs = (HdV - g) / (HdV + g);
     float Rp = (c - g) / (c + g);
