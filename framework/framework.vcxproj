@@ -118,6 +118,7 @@
     <ClInclude Include="shaders\sRGB.h" />
     <ClInclude Include="shaders\textureGrad.h" />
     <ClInclude Include="shaders\triangleAttribs.h" />
+    <ClInclude Include="shaders\utils.h" />
     <ClInclude Include="timer.h" />
     <ClInclude Include="utilities.h" />
     <ClInclude Include="vertex.h" />
