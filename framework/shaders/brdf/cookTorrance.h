@@ -7,19 +7,22 @@
 // A Reflectance Model for Computer Graphics (1982).
 // fs = F*D*G/(4*(N.L)*(N.V))
 // Lo = Li*(fd + fs)*(N.L)
-vec3 cookTorrance(vec3 N, vec3 L, vec3 V, vec3 f0,
-    vec3 albedo, vec3 Li, float roughness)
+vec3 cookTorrance(vec3 N, vec3 L, vec3 V,
+    vec3 F0, vec3 F82Tint, vec3 albedo, vec3 Li,
+    float roughness)
 {
     vec3 H = normalize(L + V);
     float NdL = dot(N, L);
     float NdV = dot(N, V);
     float HdV = dot(H, V);
 #if defined(F_SCHLICK)
-    vec3 F = fresnelSchlick(f0, HdV);
+    vec3 F = fresnelSchlick(F0, HdV);
 #elif defined(F_KARIS)
-    vec3 F = fresnelKaris(f0, HdV);
+    vec3 F = fresnelKaris(F0, HdV);
 #elif defined(F_COOK_TORRANCE)
-    vec3 F = fresnelCookTorrance(f0, HdV);
+    vec3 F = fresnelCookTorrance(F0, HdV);
+#elif defined(F_F82_TINT)
+    vec3 F = fresnelF82Tint(F0, F82Tint, HdV);
 #else
     #error Fresnel term not defined!
 #endif
@@ -48,7 +51,7 @@ vec3 cookTorrance(vec3 N, vec3 L, vec3 V, vec3 f0,
 #elif defined(FD_LAMBERT_FRESNEL)
     vec3 fd = albedo * InvPi * (1. - F);
 #elif defined(FD_ASHIKHMIN_SHIRLEY)
-    vec3 fd = ashikhminShirleyDiffuse(albedo, f0, NdL, NdV);
+    vec3 fd = ashikhminShirleyDiffuse(albedo, F0, NdL, NdV);
 #elif defined(FD_OREN_NAYAR)
     vec3 fd = orenNayarDiffuse(albedo, NdL, NdV, dot(L, V), m);
 #elif defined(FD_MINNAERT)
