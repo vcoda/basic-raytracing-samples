@@ -12,21 +12,20 @@ vec3 fresnelSchlick(vec3 F0, float HdV)
 }
 
 // Brian Karis (2013), spherical Gaussian approximation.
-// F = f0 + (1-f0)*2^((-5.55473*c-6.98316)*c), c = H.V
-vec3 fresnelKaris(vec3 f0, float HdV)
+// F = F0 + (1-F0)*2^((-5.55473*c-6.98316)*c), c = H.V
+vec3 fresnelKaris(vec3 F0, float HdV)
 {
     float x = exp2(fma(-5.55473, HdV, -6.98316) * HdV);
-    return fma(vec3(x), 1 - f0, f0);
+    return fma(vec3(x), 1 - F0, F0);
 }
-
 
 // Cook and Torrance (1982).
 // F = .5*((g-c)/(g+c))^2*(1+((c*(g+c)-1)/(c*(g-c)+1))^2)
 // c = H.V, g = sqrt(eta^2+c^2-1),
-// eta = (1+sqrt(f0))/(1-sqrt(f0))
-vec3 fresnelCookTorrance(vec3 f0, float HdV)
+// eta = (1+sqrt(F0))/(1-sqrt(F0))
+vec3 fresnelCookTorrance(vec3 F0, float HdV)
 {
-    vec3 r = sqrt(f0);
+    vec3 r = sqrt(F0);
     //vec3 eta = (1 + r) / (1 - r);
     //vec3 g = sqrt((eta - 1) * (eta + 1) + HdV * HdV);
     //vec3 a = (g - HdV) / (g + HdV);
