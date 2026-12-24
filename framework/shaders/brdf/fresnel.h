@@ -72,4 +72,28 @@ vec3 fresnelConductor(vec3 eta, vec3 k, float HdV)
     return (Rs + Rp) * .5;
 }
 
+// P. Kutz, Milos Hasan, P. Edmondson:
+// Novel aspects of the Adobe Standard Material (2021).
+vec3 fresnelF82TintB(vec3 F0, vec3 F82Tint)
+{
+    const float x = 6. / 7.;
+    const float x5 = pow5(x);
+    const float inv = 7. / (x5 * x);
+    return mix(F0, vec3(1), x5) * (1 - F82Tint) * inv;
+}
+
+vec3 fresnelF82Tint(vec3 F0, vec3 F82Tint, float HdV)
+{
+    vec3 B = fresnelF82TintB(F0, F82Tint);
+    HdV = clamp(HdV, 0, 1);
+    float x = 1 - HdV;
+    vec3 a = fma(-B, vec3(HdV * x), 1 - F0);
+    return fma(a, vec3(pow5(x)), F0);
+}
+
+vec3 fresnelF82Average(vec3 F0, vec3 B)
+{
+    return mix(F0, vec3(1), 1./21.) - B/126;
+}
+
 #endif // fresnel_h
