@@ -2,17 +2,7 @@
 #define diffuse_h
 
 #include "../constants.h"
-
-float pow5(float x)
-{
-    float x2 = x * x;
-    return x2 * x2 * x;
-}
-
-float halfCosPow5(float cosTheta)
-{
-    return pow5(1 - cosTheta * .5);
-}
+#include "../utils.h"
 
 // Minnaert diffuse BRDF (1941).
 // fd = albedo/pi * ((N.L)*(N.V))^(k-1)
@@ -31,6 +21,11 @@ vec3 orenNayarDiffuse(vec3 albedo, float NdL, float NdV, float LdV, float sigma)
     float b = .45 * sigma2/(sigma2 + .09);
     float g = max(fma(-NdL, NdV, LdV), 0);
     return albedo * InvPi * fma(b, g / max(NdL, NdV), a);
+}
+
+float halfCosPow5(float cosTheta)
+{
+    return pow5(1 - cosTheta * .5);
 }
 
 // Ashikhmin and Shirley (2000), Eq. (16), applied componentwise.

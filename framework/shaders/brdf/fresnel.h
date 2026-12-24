@@ -1,13 +1,14 @@
 #ifndef fresnel_h
 #define fresnel_h
 
+#include "../utils.h"
+
 // Schlick (1994).
-// F = f0 + (1-f0)*(1-H.V)^5
-vec3 fresnelSchlick(vec3 f0, float HdV)
+// F = F0 + (1-F0)*(1-H.V)^5
+vec3 fresnelSchlick(vec3 F0, float HdV)
 {
-    float x = 1. - clamp(HdV, 0, 1);
-    float x2 = x * x;
-    return fma(vec3(x2 * x2 * x), 1 - f0, f0);
+    float x = 1 - clamp(HdV, 0, 1);
+    return fma(vec3(pow5(x)), 1 - F0, F0);
 }
 
 // Brian Karis (2013), spherical Gaussian approximation.
