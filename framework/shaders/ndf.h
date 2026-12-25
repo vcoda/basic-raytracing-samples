@@ -2,6 +2,7 @@
 #define ndf_h
 
 #include "constants.h"
+#include "utils.h"
 
 // Walter et al. (2007), Eq. (30).
 // p = 2/m^2 - 2; D = (p+2)/(2*pi) * (N.H)^p
@@ -10,7 +11,7 @@ float blinnPhongNDF(vec3 N, vec3 H, float m)
     float NdH = min(dot(N, H), 1);
     if (NdH <= 0)
         return 0;
-    float p = 2/(m * m) - 2;
+    float p = 2 / sqr(m) - 2;
     return (p + 2) / TwoPi * pow(NdH, p);
 }
 
@@ -22,8 +23,8 @@ float gaussianNDF(vec3 N, vec3 H, float m, float c)
     float NdH = min(dot(N, H), 1);
     if (NdH <= 0)
         return 0;
-    float x = acos(NdH)/m;
-    return c * exp(-x * x);
+    float x = acos(NdH) / m;
+    return c * exp(-sqr(x));
 }
 
 // c(m) = 1/(pi*m * integral exp(-t^2)*sin(2*m*t) dt).
@@ -40,7 +41,7 @@ float gaussianNDFNormalization(float m)
     for (int i = 0; i < 8; ++i)
     {
         vec2 t = h * (1 + vec2(-nodes[i], nodes[i]));
-        vec2 f = exp(-t * t) * sin(2 * m * t);
+        vec2 f = exp(-sqr(t)) * sin(2 * m * t);
         sum = fma(weights[i], f.x + f.y, sum);
     }
     return 1/(Pi * m * h * sum);
@@ -62,8 +63,8 @@ float beckmannNDF(vec3 N, vec3 H, float m)
     if (NdH <= 0)
         return 0;
     NdH = max(NdH, 1e-3);
-    float NdH2 = NdH * NdH;
-    float m2NdH2 = m * m * NdH2;
+    float NdH2 = sqr(NdH);
+    float m2NdH2 = sqr(m) * NdH2;
     float e = exp((NdH2 - 1) / m2NdH2);
     return e / (Pi * m2NdH2 * NdH2);
 }
@@ -77,24 +78,23 @@ float beckmannNDF(vec3 N, vec3 H, float m)
 // https://pharr.org/matt/blog/2022/05/06/trowbridge-reitz
 float trowbridgeReitzNDF(float NdH, float m)
 {
-    float m2 = m * m;
-    float NdH2 = NdH * NdH;
+    float m2 = sqr(m);
+    float NdH2 = sqr(NdH);
     float d = fma(m2, NdH2, 1 - NdH2);
-    return InvPi * m2 / (d * d);
+    return InvPi * m2 / sqr(d);
 }
 
 // Burley, "Physically Based Shading at Disney" (2012).
-// https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf
 
 // Berry distribution (aka GTR1 - Generalized Trowbridge-Reitz).
 // Appendix B, Eq. (4).
 // D = (m^2-1)/(pi*log(m^2)*(1+(m^2-1)*(N.H)^2))
 float berryNDF(float NdH, float m)
 {
-    float m2 = m * m;
+    float m2 = sqr(m);
     if (m2 == 1)
         return InvPi;
-    float NdH2 = NdH * NdH;
+    float NdH2 = sqr(NdH);
     float d = fma(m2, NdH2, 1 - NdH2);
     return InvPi * (m2 - 1) / (log(m2) * d);
 }
@@ -107,7 +107,7 @@ float trowbridgeReitzAnisotropicNDF(float NdH, float HdX, float HdY,
 {
     vec3 h = vec3(HdX / mx, HdY / my, NdH);
     float d = dot(h, h);
-    return InvPi / (mx * my * d * d);
+    return InvPi / (mx * my * sqr(d));
 }
 
 #endif // ndf_h
