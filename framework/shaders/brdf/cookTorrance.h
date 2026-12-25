@@ -51,13 +51,13 @@ vec3 cookTorrance(vec3 N, vec3 L, vec3 V,
 #elif defined(FD_LAMBERT_FRESNEL)
     vec3 fd = albedo * InvPi * (1 - F);
 #elif defined(FD_ASHIKHMIN_SHIRLEY)
-    vec3 fd = ashikhminShirleyDiffuse(albedo, F0, NdL, NdV);
+    vec3 fd = ashikhminShirleyDiffuse(NdL, NdV, F0, albedo);
 #elif defined(FD_OREN_NAYAR)
-    vec3 fd = orenNayarDiffuse(albedo, NdL, NdV, dot(L, V), m);
+    vec3 fd = orenNayarDiffuse(NdL, NdV, dot(L, V), albedo, m);
 #elif defined(FD_MINNAERT)
-    vec3 fd = minnaertDiffuse(albedo, NdL, NdV, .5);
+    vec3 fd = minnaertDiffuse(NdL, NdV, albedo, .5);
 #elif defined(FD_BURLEY)
-    vec3 fd = burleyDiffuse(albedo, NdL, NdV, HdV, sqrt(m));
+    vec3 fd = burleyDiffuse(NdL, NdV, HdV, albedo, sqrt(m));
 #else
     #error Diffuse BRDF not defined!
 #endif
