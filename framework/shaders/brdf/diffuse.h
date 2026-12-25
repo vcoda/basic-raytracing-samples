@@ -44,8 +44,8 @@ vec3 ashikhminShirleyDiffuse(float NdL, float NdV, vec3 f0, vec3 albedo)
 vec3 burleyDiffuse(float NdL, float NdV, float HdV, vec3 albedo, float roughness)
 {
     float Fd90 = fma(2 * roughness, HdV * HdV, .5);
-    float FdL = fma(Fd90 - 1, pow5(1 - NdL), 1);
-    float FdV = fma(Fd90 - 1, pow5(1 - NdV), 1);
+    float FdL = fma(Fd90 - 1, fresnelSchlickWeight(NdL), 1);
+    float FdV = fma(Fd90 - 1, fresnelSchlickWeight(NdV), 1);
     return albedo * InvPi * FdL * FdV;
 }
 
@@ -56,9 +56,9 @@ vec3 burleyDiffuse(float NdL, float NdV, float HdV, vec3 albedo, float roughness
 vec3 burleySubsurfaceDiffuse(float NdL, float NdV, float HdV, vec3 albedo, float roughness)
 {
     float Fss90 = roughness * HdV * HdV;
-    float FssL = fma(Fss90 - 1, pow5(1 - NdL), 1);
-    float FssV = fma(Fss90 - 1, pow5(1 - NdV), 1);
-    float ss = 1.25 * fma(FssL * FssV, 1 / max(NdL + NdV, 1e-6) - .5, .5);
+    float FssL = fma(Fss90 - 1, fresnelSchlickWeight(NdL), 1);
+    float FssV = fma(Fss90 - 1, fresnelSchlickWeight(NdV), 1);
+    float ss = 1.25 * fma(FssL * FssV, 1/max(NdL + NdV, 1e-6) - .5, .5);
     return albedo * InvPi * ss;
 }
 

@@ -3,12 +3,17 @@
 
 #include "../utils.h"
 
+float fresnelSchlickWeight(float x)
+{
+    return pow5(clamp(1 - x, 0, 1));
+}
+
 // Schlick (1994).
 // F = F0 + (1-F0)*(1-H.V)^5
 vec3 fresnelSchlick(vec3 F0, float HdV)
 {
-    float x = 1 - clamp(HdV, 0, 1);
-    return fma(vec3(pow5(x)), 1 - F0, F0);
+    float w = fresnelSchlickWeight(HdV);
+    return fma(vec3(w), 1 - F0, F0);
 }
 
 // Brian Karis (2013), spherical Gaussian approximation.
