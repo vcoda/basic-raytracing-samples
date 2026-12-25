@@ -15,11 +15,11 @@ float implicitGeometric(vec3 N, vec3 H, vec3 V, vec3 L, float m)
 // G = min(1, 2*(N.H)*min(N.L, N.V)/(V.H))
 float cookTorranceGeometric(vec3 N, vec3 H, vec3 V, vec3 L, float m)
 {
-    float NdH2 = 2 * max(dot(N, H), 0);
+    float NdH = max(dot(N, H), 0);
     float NdV = max(dot(N, V), 0);
     float NdL = max(dot(N, L), 0);
     float VdH = max(dot(V, H), 1e-6);
-    return min(1, NdH2 * min(NdV, NdL) / VdH);
+    return min(1, 2 * NdH * min(NdV, NdL) / VdH);
 }
 
 // Schlick (1994), Section 4.3, Eqs. (17), (19).
