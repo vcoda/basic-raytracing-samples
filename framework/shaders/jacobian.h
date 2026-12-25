@@ -4,26 +4,26 @@
 #include "constants.h"
 
 // J = [dP/du, dP/dv, cross(dP/du, dP/dv)]
-mat3x3 jacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
+mat3x3 jacobian(vec3 dP1, vec3 dP2, vec2 duv1, vec2 duv2)
 {
     float det = duv1.x * duv2.y - duv1.y * duv2.x;
     float invDet = 1/det;
-    vec3 dpdu = (dp1 * duv2.y - dp2 * duv1.y) * invDet;
-    vec3 dpdv = (-dp1 * duv2.x + dp2 * duv1.x) * invDet;
-    return mat3x3(dpdu, dpdv, cross(dpdu, dpdv));
+    vec3 dPdu = (dP1 * duv2.y - dP2 * duv1.y) * invDet;
+    vec3 dPdv = (-dP1 * duv2.x + dP2 * duv1.x) * invDet;
+    return mat3x3(dPdu, dPdv, cross(dPdu, dPdv));
 }
 
 // J^+ = (J^T * J)^-1 * J^T
-mat3x2 inverseJacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
+mat3x2 inverseJacobian(vec3 dP1, vec3 dP2, vec2 duv1, vec2 duv2)
 {
     float det = duv1.x * duv2.y - duv1.y * duv2.x;
     float invDet = 1/det;
-    vec3 dpdu = (dp1 * duv2.y - dp2 * duv1.y) * invDet;
-    vec3 dpdv = (-dp1 * duv2.x + dp2 * duv1.x) * invDet;
-    mat2 JTJ = mat2(dot(dpdu, dpdu), dot(dpdu, dpdv),
-                    dot(dpdu, dpdv), dot(dpdv, dpdv));
+    vec3 dPdu = (dP1 * duv2.y - dP2 * duv1.y) * invDet;
+    vec3 dPdv = (-dP1 * duv2.x + dP2 * duv1.x) * invDet;
+    mat2 JTJ = mat2(dot(dPdu, dPdu), dot(dPdu, dPdv),
+                    dot(dPdu, dPdv), dot(dPdv, dPdv));
     mat2 invJTJ = inverse(JTJ);
-    mat3x2 JT = transpose(mat2x3(dpdu, dpdv));
+    mat3x2 JT = transpose(mat2x3(dPdu, dPdv));
     return invJTJ * JT;
 }
 
