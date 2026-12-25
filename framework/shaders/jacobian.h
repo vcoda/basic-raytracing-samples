@@ -3,26 +3,6 @@
 
 #include "constants.h"
 
-// https://iquilezles.org/articles/filteringrm/
-// dP = t * (D' * dot(N,D)/dot(N,D') - D)
-void dPdxy(vec3 rdx, vec3 rdy, vec3 n, out vec3 dpdx, out vec3 dpdy)
-{
-    float NdD = dot(n, gl_ObjectRayDirectionEXT);
-    dpdx = (rdx * NdD / dot(rdx, n) - gl_ObjectRayDirectionEXT) * gl_HitTEXT;
-    dpdy = (rdy * NdD / dot(rdy, n) - gl_ObjectRayDirectionEXT) * gl_HitTEXT;
-}
-
-// dP = dO - D * dot(N,dO)/dot(N,D)
-void dPdxyOrtho(vec3 rox, vec3 roy, vec3 n, out vec3 dpdx, out vec3 dpdy)
-{
-    vec3 dx = rox - gl_ObjectRayOriginEXT;
-    vec3 dy = roy - gl_ObjectRayOriginEXT;
-    vec3 rd = gl_ObjectRayDirectionEXT;
-    rd /= dot(rd, n);
-    dpdx = dx - rd * dot(dx, n);
-    dpdy = dy - rd * dot(dy, n);
-}
-
 // J = [dP/du, dP/dv, cross(dP/du, dP/dv)]
 mat3x3 jacobian(vec3 dp1, vec3 dp2, vec2 duv1, vec2 duv2)
 {
@@ -176,16 +156,5 @@ mat3x2 tangentInverseJacobian(mat3x2 invJ, vec3 n)
 {
     return invJ - outerProduct(invJ * n, n);
 }
-
-void calcTriangleDifferentials(vec3 p0, vec3 p1, vec3 p2,
-     vec2 uv0, vec2 uv1, vec2 uv2,
-     out vec3 dp1, out vec3 dp2,
-     out vec2 duv1, out vec2 duv2)
- {
-     dp1 = p1 - p0;
-     dp2 = p2 - p0;
-     duv1 = uv1 - uv0;
-     duv2 = uv2 - uv0;
- }
 
 #endif // jacobian_h
