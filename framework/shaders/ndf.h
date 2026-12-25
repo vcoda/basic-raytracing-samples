@@ -83,4 +83,31 @@ float trowbridgeReitzNDF(float NdH, float m)
     return InvPi * m2 / (d * d);
 }
 
+// Burley, "Physically Based Shading at Disney" (2012).
+// https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf
+
+// Berry distribution (aka GTR1 - Generalized Trowbridge-Reitz).
+// Appendix B, Eq. (4).
+// D = (m^2-1)/(pi*log(m^2)*(1+(m^2-1)*(N.H)^2))
+float berryNDF(float NdH, float m)
+{
+    float m2 = m * m;
+    if (m2 == 1)
+        return InvPi;
+    float NdH2 = NdH * NdH;
+    float d = fma(m2, NdH2, 1 - NdH2);
+    return InvPi * (m2 - 1) / (log(m2) * d);
+}
+
+// Anisotropic Trowbridge-Reitz distribution (aka GTR2).
+// Appendix B, Eq. (13).
+// D = 1/(pi*mx*my*((H.X/mx)^2+(H.Y/my)^2+(N.H)^2)^2)
+float trowbridgeReitzAnisotropicNDF(float NdH, float HdX, float HdY,
+    float mx, float my)
+{
+    vec3 h = vec3(HdX / mx, HdY / my, NdH);
+    float d = dot(h, h);
+    return InvPi / (mx * my * d * d);
+}
+
 #endif // ndf_h

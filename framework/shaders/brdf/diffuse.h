@@ -49,4 +49,17 @@ vec3 burleyDiffuse(float NdL, float NdV, float HdV, vec3 albedo, float roughness
     return albedo * InvPi * FdL * FdV;
 }
 
+// Burley (2012), Hanrahan-Krueger BRDF approximation.
+// Fss90 = roughness*(H.V)^2
+// ss = 1.25*(FssL*FssV*(1/((N.L)+(N.V))-.5)+.5)
+// fss = albedo/pi * ss
+vec3 burleySubsurfaceDiffuse(float NdL, float NdV, float HdV, vec3 albedo, float roughness)
+{
+    float Fss90 = roughness * HdV * HdV;
+    float FssL = fma(Fss90 - 1, pow5(1 - NdL), 1);
+    float FssV = fma(Fss90 - 1, pow5(1 - NdV), 1);
+    float ss = 1.25 * fma(FssL * FssV, 1 / max(NdL + NdV, 1e-6) - .5, .5);
+    return albedo * InvPi * ss;
+}
+
 #endif // diffuse_h

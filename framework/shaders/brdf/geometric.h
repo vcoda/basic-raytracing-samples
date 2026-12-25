@@ -34,4 +34,19 @@ float schlickGeometric(vec3 N, vec3 H, vec3 V, vec3 L, float m)
            (NdV / fma(NdV, 1 - k, k));
 }
 
+// Smith GGX visibility term (isotropic).
+// Vis = 1/((N.W)+sqrt(a^2+(1-a^2)*(N.W)^2))
+float smithGGXVisibility(float NdW, float a)
+{
+    float a2 = a * a;
+    return 1/(NdW + sqrt(fma(1 - a2, NdW * NdW, a2)));
+}
+
+// Smith GGX visibility term (anisotropic).
+// Vis = 1/((N.W)+sqrt((W.X*ax)^2+(W.Y*ay)^2+(N.W)^2))
+float smithAnisotropicGGXVisibility(float NdW, float WdX, float WdY, float ax, float ay)
+{
+    return 1/(NdW + length(vec3(WdX * ax, WdY * ay, NdW)));
+}
+
 #endif // geometric_h
