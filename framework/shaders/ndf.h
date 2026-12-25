@@ -68,4 +68,19 @@ float beckmannNDF(vec3 N, vec3 H, float m)
     return e / (Pi * m2NdH2 * NdH2);
 }
 
+// T. S. Trowbridge, K. P. Reitz:
+// Average irregularity representation of a rough surface for ray reflection (1975).
+// https://pharr.org/matt/blog/images/average-irregularity-representation-of-a-rough-surface-for-ray-reflection.pdf
+// Eqs. (17), (18)
+// D = m^2/(pi*(1+(m^2-1)*(N.H)^2)^2)
+// aka GGX (Ground Glass Unknown):
+// https://pharr.org/matt/blog/2022/05/06/trowbridge-reitz
+float trowbridgeReitzNDF(float NdH, float m)
+{
+    float m2 = m * m;
+    float NdH2 = NdH * NdH;
+    float d = fma(m2, NdH2, 1 - NdH2);
+    return InvPi * m2 / (d * d);
+}
+
 #endif // ndf_h
