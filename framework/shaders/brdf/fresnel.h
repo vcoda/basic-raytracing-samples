@@ -3,6 +3,12 @@
 
 #include "../utils.h"
 
+// Fresnel reflectance at normal incidence for dielectric.
+float dielectricF0(float eta)
+{
+    return sqr((eta - 1) / (eta + 1));
+}
+
 float fresnelSchlickWeight(float x)
 {
     return pow5(clamp(1 - x, 0, 1));
