@@ -13,7 +13,7 @@
 // https://media.gdcvault.com/gdc2017/Presentations/Hammon_Earl_PBR_Diffuse_Lighting.pdf
 // fs = F*D*G/(4*(N.L)*(N.V))
 // Lo = Li*(fd + fs)*(N.L)
-vec3 cookTorrance(vec3 N, vec3 L, vec3 V,
+vec3 cookTorranceBRDF(vec3 N, vec3 L, vec3 V,
     vec3 F0, vec3 F82Tint, vec3 albedo, vec3 Li,
     float roughness)
 {

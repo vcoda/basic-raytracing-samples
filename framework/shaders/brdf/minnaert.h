@@ -3,7 +3,7 @@
 // Minnaert reflection model (1941).
 // fr = Kd/pi * ((N.L)*(N.V))^(k-1)
 // Ld = fr * Id * (N.L)
-vec3 minnaert(vec3 N, vec3 L, vec3 V,
+vec3 minnaertBRDF(vec3 N, vec3 L, vec3 V,
     vec3 Ka, vec3 Ia,
     vec3 Kd, vec3 Id,
     float k, float shadow)

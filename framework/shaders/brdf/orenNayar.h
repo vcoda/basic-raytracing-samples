@@ -7,7 +7,7 @@
 // fr = Kd/pi * (A + B*max(g, 0)/max(N.L, N.V))
 // g = L.V - (N.L)(N.V)
 // Lr = Id * fr * (N.L)
-vec3 orenNayar(vec3 N, vec3 L, vec3 V,
+vec3 orenNayarBRDF(vec3 N, vec3 L, vec3 V,
     vec3 Ka, vec3 Ia,
     vec3 Kd, vec3 Id,
     float roughness, float shadow)

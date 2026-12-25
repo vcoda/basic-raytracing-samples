@@ -7,7 +7,7 @@ float sqr(float x) { return x * x; }
 // e = ((H.X/ax)^2 + (H.Y/ay)^2) / (N.H)^2
 // Ld = Kd*Id*(N.L)/pi
 // Ls = Ks*Is*exp(-e)*sqrt((N.L)/(N.V))/(4pi*ax*ay)
-vec3 ward(vec3 N, vec3 L, vec3 V,
+vec3 wardBRDF(vec3 N, vec3 L, vec3 V,
     vec3 X, vec3 Y,
     float ax, float ay,
     vec3 Ka, vec3 Ia,
