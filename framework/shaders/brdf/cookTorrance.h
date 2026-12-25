@@ -5,6 +5,12 @@
 
 // Robert L. Cook, Kenneth E. Torrance:
 // A Reflectance Model for Computer Graphics (1982).
+// https://www.graphics.cornell.edu/~westin/consortium-home/cook-tog.pdf
+// The original Cook's paper stated that specular equation is:
+//     F/Pi * DG/((N.L)(N.V)).
+// This is an error that has been repeated in many places.
+// It has been proved that 4 should be used instead of Pi:
+// https://media.gdcvault.com/gdc2017/Presentations/Hammon_Earl_PBR_Diffuse_Lighting.pdf
 // fs = F*D*G/(4*(N.L)*(N.V))
 // Lo = Li*(fd + fs)*(N.L)
 vec3 cookTorrance(vec3 N, vec3 L, vec3 V,
