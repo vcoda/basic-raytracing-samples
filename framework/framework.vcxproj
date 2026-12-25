@@ -85,7 +85,6 @@
     <ClInclude Include="platform.h" />
     <ClInclude Include="rayTracingPipeline.h" />
     <ClInclude Include="shaderReflectionFactory.h" />
-    <ClInclude Include="shaders\brdf.h" />
     <ClInclude Include="shaders\brdf\blinnPhong.h" />
     <ClInclude Include="shaders\brdf\cookTorrance.h" />
     <ClInclude Include="shaders\brdf\diffuse.h" />
@@ -117,7 +116,6 @@
     <ClInclude Include="shaders\primitives\sphere4.h" />
     <ClInclude Include="shaders\primitives\torus.h" />
     <ClInclude Include="shaders\sRGB.h" />
-    <ClInclude Include="shaders\textureGrad.h" />
     <ClInclude Include="shaders\triangleAttribs.h" />
     <ClInclude Include="shaders\utils.h" />
     <ClInclude Include="timer.h" />
