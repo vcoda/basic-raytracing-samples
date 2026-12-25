@@ -81,9 +81,6 @@
     <ClInclude Include="objModel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="shaders\derivatives.h">
-      <Filter>Resource Files</Filter>
-    </ClInclude>
     <ClInclude Include="shaders\minmax.h">
       <Filter>Resource Files</Filter>
     </ClInclude>
@@ -173,6 +170,9 @@
     </ClInclude>
     <ClInclude Include="shaders\brdf\disney.h">
       <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\jacobian.h">
+      <Filter>Resource Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

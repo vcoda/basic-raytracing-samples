@@ -1,5 +1,5 @@
-#ifndef derivatives_h
-#define derivatives_h
+#ifndef jacobian_h
+#define jacobian_h
 
 #include "constants.h"
 
@@ -188,4 +188,4 @@ void calcTriangleDifferentials(vec3 p0, vec3 p1, vec3 p2,
      duv2 = uv2 - uv0;
  }
 
-#endif // derivatives_h
+#endif // jacobian_h

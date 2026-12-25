@@ -97,7 +97,7 @@
     <ClInclude Include="shaders\brdf\fresnel.h" />
     <ClInclude Include="shaders\brdf\ward.h" />
     <ClInclude Include="shaders\constants.h" />
-    <ClInclude Include="shaders\derivatives.h" />
+    <ClInclude Include="shaders\jacobian.h" />
     <ClInclude Include="shaders\differentials\differentials.h" />
     <ClInclude Include="shaders\differentials\payload.h" />
     <ClInclude Include="shaders\differentials\primaryRay.h" />
