@@ -1,6 +1,5 @@
 #include "../constants.h"
-
-float sqr(float x) { return x * x; }
+#include "../utils.h"
 
 // Ward anisotropic reflection model (1992).
 // Walter, "Notes on the Ward BRDF" (2005), Eq. (4).
