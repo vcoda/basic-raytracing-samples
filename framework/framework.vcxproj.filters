@@ -171,6 +171,9 @@
     <ClInclude Include="shaders\utils.h">
       <Filter>Resource Files</Filter>
     </ClInclude>
+    <ClInclude Include="shaders\brdf\disney.h">
+      <Filter>Resource Files\brdf</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
