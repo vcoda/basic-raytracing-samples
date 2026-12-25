@@ -1,6 +1,7 @@
 #ifndef diffuse_h
 #define diffuse_h
 
+#include "fresnel.h"
 #include "../constants.h"
 #include "../utils.h"
 
