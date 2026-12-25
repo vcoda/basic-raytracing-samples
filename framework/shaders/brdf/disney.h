@@ -24,7 +24,7 @@ vec3 disneySheen(float FH, vec3 color, float sheen, float tint)
 
 // Microfacet specular:
 // fs = Fs*Ds*Vis, Vis = G/(4*(N.L)*(N.V))
-vec3 disneyMicrofacet(vec3 L, vec3 V, vec3 H, vec3 X, vec3 Y,
+vec3 disneyMicrofacetSpecular(vec3 L, vec3 V, vec3 H, vec3 X, vec3 Y,
     float NdL, float NdV, float NdH, float LdH,
     vec3 F0, float roughness, float anisotropic)
 {
@@ -77,7 +77,8 @@ vec3 disneyBRDF(vec3 N, vec3 L, vec3 V,
     vec3 fd = burleyDiffuse(NdL, NdV, LdH, albedo, roughness);
     vec3 fss = burleySubsurfaceDiffuse(NdL, NdV, LdH, albedo, roughness);
     float FH = fresnelSchlickWeight(LdH);
-    vec3 fs = disneyMicrofacet(L, V, H, X, Y, NdL, NdV, NdH, LdH, F0, roughness, anisotropic);
+    vec3 fs = disneyMicrofacetSpecular(L, V, H, X, Y, NdL, NdV, NdH, LdH,
+        F0, roughness, anisotropic);
     vec3 fsh = disneySheen(FH, tint, sheen, sheenTint);
     float fc = disneyClearcoat(NdL, NdV, NdH, FH, clearcoat, clearcoatGloss);
     vec3 fr = (mix(fd, fss, subsurface) + fsh) * (1 - metallic) + fs + fc;
