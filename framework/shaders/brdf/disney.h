@@ -1,6 +1,6 @@
 // Burley, "Physically Based Shading at Disney" (2012, rev. 3, 2014).
 // https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf
-#include "./ndf.h"
+#include "../ndf.h"
 #include "geometric.h"
 #include "diffuse.h"
 
