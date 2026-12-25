@@ -17,9 +17,11 @@ vec3 cookTorranceBRDF(vec3 N, vec3 L, vec3 V,
     vec3 F0, vec3 F82Tint, vec3 albedo, vec3 Li,
     float roughness)
 {
-    vec3 H = normalize(L + V);
     float NdL = dot(N, L);
     float NdV = dot(N, V);
+    if ((NdL <= 0) || (NdV <= 0))
+        return vec3(0);
+    vec3 H = normalize(L + V);
     float HdV = dot(H, V);
 #if defined(F_SCHLICK)
     vec3 F = fresnelSchlick(F0, HdV);
