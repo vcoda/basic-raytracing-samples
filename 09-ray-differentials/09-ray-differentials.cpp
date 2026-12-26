@@ -1,13 +1,7 @@
 #include "../framework/vulkanRtApp.h"
 #include "../framework/rayTracingPipeline.h"
-#include "../framework/image.h"
 #include "../framework/utilities.h"
-
-std::unique_ptr<magma::UniqueImageView> createDebugCheckerboard(magma::lent_ptr<magma::CommandBuffer> cmdBuffer,
-    uint32_t width, uint32_t height, uint32_t numCellsX, uint32_t numCellsY,
-    std::shared_ptr<magma::Allocator> allocator = nullptr);
-std::unique_ptr<magma::UniqueImageView> createDebugMipmap(magma::lent_ptr<magma::CommandBuffer> cmdBuffer,
-    std::shared_ptr<magma::Allocator> allocator = nullptr);
+#include "debugImages.h"
 
 class RayDifferentialsApp : public VulkanRayTracingApp
 {
@@ -213,7 +207,7 @@ public:
 
     void createTextures()
     {
-        debugCheckerboard = createDebugCheckerboard(cmdImageCopy, 256, 512, 32, 64, allocator);
+        debugCheckerboard = createDebugCheckerboard(cmdImageCopy, 256, 512, 32, 64, 0, 0xFF, allocator);
         debugMipmap = createDebugMipmap(cmdImageCopy, allocator);
     }
 

@@ -1,7 +1,7 @@
 #include "magma/magma.h"
 
 std::unique_ptr<magma::UniqueImageView> createDebugCheckerboard(magma::lent_ptr<magma::CommandBuffer> cmdBuffer,
-    uint32_t width, uint32_t height, uint32_t numCellsX, uint32_t numCellsY,
+    uint32_t width, uint32_t height, uint32_t numCellsX, uint32_t numCellsY, uint8_t odd, uint8_t even,
     std::shared_ptr<magma::Allocator> allocator /* nullptr */)
 {
     MAGMA_ASSERT((width % numCellsX == 0) && (height % numCellsY == 0));
@@ -9,7 +9,7 @@ std::unique_ptr<magma::UniqueImageView> createDebugCheckerboard(magma::lent_ptr<
     const uint32_t cellHeight = height / numCellsY;
     auto texels = std::make_unique<magma::SrcTransferBuffer>(
         cmdBuffer->getDevice(), width * height, allocator);
-    magma::map<uint8_t>(texels, [width, height, cellWidth, cellHeight](uint8_t *data)
+    magma::map<uint8_t>(texels, [&](uint8_t *data)
     {   // Fill with checkerboard pattern
         for (uint32_t y = 0; y < height; ++y)
         {
@@ -17,7 +17,7 @@ std::unique_ptr<magma::UniqueImageView> createDebugCheckerboard(magma::lent_ptr<
             for (uint32_t x = 0; x < width; ++x)
             {
                 const uint32_t cx = x / cellWidth;
-                data[y * width + x] = (cx + cy) & 1 ? 0 : 0xFF;
+                data[y * width + x] = (cx + cy) & 1 ? odd : even;
             }
         }
     });
