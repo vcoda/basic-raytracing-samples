@@ -12,7 +12,7 @@ bool sphereIntersection(vec3 ro, vec3 rd, out float t)
 
 vec3 sphereNormal(vec3 p)
 {
-    return p;
+    return normalize(p);
 }
 
 vec2 sphereTexCoord(vec3 p)
