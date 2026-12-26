@@ -202,6 +202,13 @@ Since the inverse() function for non-square matrices is not available in GLSL, t
 to transform position derivatives to explicit (u,v) coordinate derivatives that can be consumed by [textureGrad](https://registry.khronos.org/OpenGL-Refpages/gl4/html/textureGrad.xhtml) intrinsic. 
 The filtering result of this function depends on the sampler configuration bound to texture object.
 
+### [10 - Procedural derivatives](08-shader-binding-table/)
+<img src="./screenshots/10.png" width="280px" align="left">
+This sample demonstrates how to analytically compute ray intersections with various procedural primitives (sphere, box, cylinder, cone, torus, etc.) 
+using intersection shaders. Primitives are defined in normalized coordinates, and their scales are specified through transformation matrices.
+Each primitive has a dedicated inverse Jacobian function that allows us to transform world-space ray differentials into explicit texture coordinate gradients. 
+This enables anisotropic texture filtering on surfaces that are not defined by triangles.
+
 ## Credits
 This framework uses a few third-party libraries:
 
