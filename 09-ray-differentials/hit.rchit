@@ -2,8 +2,8 @@
 #extension GL_EXT_ray_tracing: require
 #extension GL_GOOGLE_include_directive: require
 #include "interpolate.h"
-#include "derivatives.h"
-#include "textureGrad.h"
+#include "jacobian.h"
+#include "differentials/differentials.h"
 
 //#define DEBUG_MIPMAP
 //#define PSEUDO_INVERSE_JACOBIAN
@@ -72,6 +72,18 @@ void evalSurface(out vec2 uv,
         uv0, uv1, uv2, dp1, dp2, duv1, duv2);
 }
 
+// https://iquilezles.org/articles/filteringrm/
+vec4 textureMapping(sampler2D image, vec2 uv, vec3 normal,
+    vec3 rdx, vec3 rdy, mat3x2 invJ)
+{   // dT/dx = J^+ * dP/dx
+    // dT/dy = J^+ * dP/dy
+    vec3 dPdx, dPdy;
+    dPdxy(rdx, rdy, normal, dPdx, dPdy);
+    vec2 dTdx = invJ * dPdx;
+    vec2 dTdy = invJ * dPdy;
+    return textureGrad(image, uv, dTdx, dTdy);
+}
+
 void main()
 {
     vec3 dp1, dp2;
@@ -86,7 +98,7 @@ void main()
         mat3x2 invJ = mat3x2(inverse(J));
     #endif
         vec3 normal = normalize(cross(dp1, dp2));
-        payload.color = textureGrad2D(TEXTURE, uv, normal, payload.rdx, payload.rdy, invJ).SWIZZLE;
+        payload.color = textureMapping(TEXTURE, uv, normal, payload.rdx, payload.rdy, invJ).SWIZZLE;
     }
     else
         payload.color = texture(TEXTURE, uv).SWIZZLE;
