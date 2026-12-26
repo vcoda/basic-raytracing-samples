@@ -31,9 +31,11 @@ std::unique_ptr<magma::UniqueImageView> createDebugCheckerboard(magma::lent_ptr<
     cmdBuffer->reset();
     if (cmdBuffer->begin(VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT))
     {
-        constexpr magma::Image::CopyLayout bufferLayout{0, 0, 0};
-        image->copyMip(cmdBuffer.get(), 0, 0, texels, bufferLayout);
-        magma::aux::generateMipmap(image, 0, VK_FILTER_LINEAR, cmdBuffer.get());
+        image->copyMipWithTransition(cmdBuffer.get(), 0, 0, texels, {}, {},
+            VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+            VK_PIPELINE_STAGE_RAY_TRACING_SHADER_BIT_KHR);
+        bool result = magma::aux::generateMipmap(image, 0, VK_FILTER_LINEAR, cmdBuffer.get());
+        MAGMA_ASSERT(result);
         cmdBuffer->end();
         magma::finish(std::move(cmdBuffer));
     }
@@ -79,7 +81,9 @@ std::unique_ptr<magma::UniqueImageView> createDebugMipmap(magma::lent_ptr<magma:
         for (uint32_t level = 0; level < image->getMipLevels(); ++level)
         {
             const magma::Image::CopyLayout bufferLayout{bufferOffset, 0, 0};
-            image->copyMip(cmdBuffer.get(), level, 0, texels, bufferLayout);
+            image->copyMipWithTransition(cmdBuffer.get(), level, 0, texels, bufferLayout, {},
+                VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
+                VK_PIPELINE_STAGE_RAY_TRACING_SHADER_BIT_KHR);
             bufferOffset += image->getLevelTexelCount(level) * sizeof(uint32_t);
         }
         cmdBuffer->end();
