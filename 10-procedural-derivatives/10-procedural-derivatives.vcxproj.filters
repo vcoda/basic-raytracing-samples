@@ -40,9 +40,17 @@
     <CustomBuild Include="tri.rchit">
       <Filter>Resource Files</Filter>
     </CustomBuild>
-    <CustomBuild Include="hit.rchit" />
-    <CustomBuild Include="intersection.rint" />
-    <CustomBuild Include="miss.rmiss" />
-    <CustomBuild Include="trace.rgen" />
+    <CustomBuild Include="trace.rgen">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="hit.rchit">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="intersection.rint">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="miss.rmiss">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
   </ItemGroup>
 </Project>
