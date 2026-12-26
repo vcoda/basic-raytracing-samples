@@ -139,7 +139,7 @@ void VulkanRayTracingApp::createInstance()
     if (instanceExtensions->EXT_debug_report)
     {
         debugReportCallback = std::make_unique<magma::DebugReportCallback>(
-            instance.get(), utilities::reportCallback, hostAllocator);
+            instance, utilities::reportCallback, hostAllocator);
     }
 #endif // VK_EXT_debug_report
 
@@ -370,12 +370,12 @@ void VulkanRayTracingApp::createDescriptorPool()
     constexpr uint32_t maxDescriptorSets = 10;
     // Allocate descriptor pool with enough size for basic samples
     descriptorPool = std::make_shared<magma::DescriptorPool>(device, maxDescriptorSets,
-        std::vector<magma::descriptor::DescriptorPool>{
-            magma::descriptor::UniformBufferPool(4),
-            magma::descriptor::DynamicUniformBufferPool(4),
-            magma::descriptor::StorageBufferPool(10),
-            magma::descriptor::CombinedImageSamplerPool(4),
-            magma::descriptor::AccelerationStructurePool(10)
+        std::initializer_list<VkDescriptorPoolSize>{
+            magma::descriptor::UniformBufferPoolSize(4),
+            magma::descriptor::DynamicUniformBufferPoolSize(4),
+            magma::descriptor::StorageBufferPoolSize(10),
+            magma::descriptor::CombinedImageSamplerPoolSize(4),
+            magma::descriptor::AccelerationStructurePoolSize(10)
         }, hostAllocator);
 }
 
