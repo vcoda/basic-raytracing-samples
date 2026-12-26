@@ -1,0 +1,107 @@
+#version 460
+#extension GL_EXT_ray_tracing: require
+#extension GL_GOOGLE_include_directive: require
+#include "primitives/box.h"
+#include "primitives/cone.h"
+#include "primitives/cylinder.h"
+#include "primitives/capsule.h"
+#include "primitives/hexagon.h"
+#include "primitives/octahedron.h"
+#include "primitives/roundedBox.h"
+#include "primitives/roundedCone.h"
+#include "primitives/sphere.h"
+#include "primitives/sphere4.h"
+#include "primitives/torus.h"
+#include "uniforms.h"
+
+void box()
+{
+    float t;
+    if (boxIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void cappedCone()
+{
+    float t;
+    if (cappedConeIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, coneCapRadius, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void cappedCylinder()
+{
+    float t;
+    if (cappedCylinderIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void capsule()
+{
+    float t;
+    if (capsuleIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT,
+        capsuleRadius, capsuleHalfHeight, t))
+    {
+        reportIntersectionEXT(t, 0);
+    }
+}
+
+void sphere()
+{
+    float t;
+    if (sphereIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void hexagon()
+{
+    float t;
+    if (hexagonIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void octahedron()
+{
+    float t;
+    if (octahedronIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void roundedBox()
+{
+    float t;
+    if (roundedBoxIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, gl_RayTmaxEXT,
+        roundedBoxSquareRadius, roundedBoxCoreSize, t))
+    {
+        reportIntersectionEXT(t, 0);
+    }
+}
+
+void roundedCone()
+{
+    float t;
+    if (roundedConeIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, gl_RayTmaxEXT,
+        vec3(0, roundedConeBottomRadius - 1, 0), vec3(0, 1 - roundedConeTopRadius, 0),
+        roundedConeBottomRadius, roundedConeTopRadius, t))
+    {
+        reportIntersectionEXT(t, 0);
+    }
+}
+
+void sphere4()
+{
+    float t;
+    if (sphere4Intersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT, t))
+        reportIntersectionEXT(t, 0);
+}
+
+void torus()
+{
+    float l = length(gl_ObjectRayDirectionEXT);
+    vec2 tor = vec2(torusMajorRadius, torusMinorRadius);
+    float t;
+    if (torusIntersection(gl_ObjectRayOriginEXT, gl_ObjectRayDirectionEXT / l,
+        gl_RayTminEXT * l, gl_RayTmaxEXT * l, tor, t))
+    {
+        reportIntersectionEXT(t / l, 0);
+    }
+}
