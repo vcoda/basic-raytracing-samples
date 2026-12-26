@@ -108,21 +108,21 @@ mat3x2 cappedCylindricalInverseJacobian(vec3 p, vec3 n)
     return cylindricalInverseJacobian(p);
 }
 
-mat3x2 conicalInverseJacobian(vec3 p, float bottomRadius, float topRadius, float height)
+mat3x2 conicalInverseJacobian(vec3 p, float topRadius)
 {
     float rhoSq = dot(p.xz, p.xz);
     float invRho = inversesqrt(rhoSq);
     vec3 du = vec3(-p.z, 0, p.x) * (InvTwoPi / rhoSq);
-    float k = (topRadius - bottomRadius) / height;
-    vec3 dv = vec3(k * p.x * invRho, 1, k * p.z * invRho) / (height * (1 + k * k));
+    float k = (topRadius - 1) * .5;
+    vec3 dv = vec3(k * p.x * invRho, 1, k * p.z * invRho) * (.5 / fma(k, k, 1));
     return transpose(mat2x3(du, dv));
 }
 
-mat3x2 cappedConicalInverseJacobian(vec3 p, vec3 n, float bottomRadius, float topRadius, float height)
+mat3x2 cappedConicalInverseJacobian(vec3 p, vec3 n, float capRadius)
 {
-    if (dot(n.xz, n.xz) == 0.)
-        return capInverseJacobian(n, n.y > 0. ? topRadius : bottomRadius);
-    return conicalInverseJacobian(p, bottomRadius, topRadius, height);
+    if (dot(n.xz, n.xz) == 0)
+        return capInverseJacobian(n, n.y > 0 ? capRadius : 1);
+    return conicalInverseJacobian(p, capRadius);
 }
 
 mat3x2 toroidalInverseJacobian(vec3 p, float majorRadius, float minorRadius)
