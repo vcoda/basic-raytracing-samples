@@ -1,4 +1,5 @@
 #include "../minmax.h"
+#include "../utils.h"
 
 void roundedEdge(vec3 ro, vec3 rd, vec3 dd, vec3 oo, vec3 od,
     float rr, float size, inout float t)
@@ -30,7 +31,7 @@ bool roundedBoxIntersection(vec3 ro, vec3 rd, float rayTmax,
     vec3 q = abs(pos) - size;
     if (mid3(q) < 0)
         return true;
-    vec3 s = mix(vec3(-1), vec3(1), greaterThanEqual(pos, vec3(0)));
+    vec3 s = bisign(pos);
     ro *= s;
     rd *= s;
     vec3 oc = ro - size;
