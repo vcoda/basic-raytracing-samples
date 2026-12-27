@@ -23,14 +23,6 @@ namespace utilities
         uint64_t object, size_t location, int32_t messageCode,
         const char *pLayerPrefix, const char *pMessage, void *pUserData);
 
-    template<class T>
-    inline std::unique_ptr<magma::AccelerationStructureInputBuffer> makeInputBuffer(const T& element,
-        magma::lent_ptr<magma::CommandBuffer> cmdBuffer, std::shared_ptr<magma::Allocator> allocator = nullptr)
-    {
-        return std::make_unique<magma::AccelerationStructureInputBuffer>(std::move(cmdBuffer),
-            sizeof(T), &element, std::move(allocator));
-    }
-
     template<class T, std::size_t N>
     inline std::unique_ptr<magma::AccelerationStructureInputBuffer> makeInputBuffer(const T (&array)[N],
         magma::lent_ptr<magma::CommandBuffer> cmdBuffer, std::shared_ptr<magma::Allocator> allocator = nullptr)
@@ -41,11 +33,11 @@ namespace utilities
     }
 
     template<class T>
-    inline std::unique_ptr<magma::AccelerationStructureInputBuffer> makeInputBuffer(const vector<T>& array,
+    inline std::unique_ptr<magma::AccelerationStructureInputBuffer> makeInputBuffer(const std::vector<T>& array,
         magma::lent_ptr<magma::CommandBuffer> cmdBuffer, std::shared_ptr<magma::Allocator> allocator = nullptr)
     {
         return std::make_unique<magma::AccelerationStructureInputBuffer>(std::move(cmdBuffer),
-            array.size_bytes(), array.data(), std::move(allocator));
+            array.size() * sizeof(T), array.data(), std::move(allocator));
     }
 
     template<class T, std::size_t N>
@@ -57,9 +49,9 @@ namespace utilities
     }
 
     template<class T>
-    inline std::unique_ptr<magma::StorageBuffer> makeStorageBuffer(const vector<T>& array,
+    inline std::unique_ptr<magma::StorageBuffer> makeStorageBuffer(const std::vector<T>& array,
         magma::lent_ptr<magma::CommandBuffer> cmdBuffer, std::shared_ptr<magma::Allocator> allocator = nullptr)
     {
-        return std::make_unique<magma::StorageBuffer>(std::move(cmdBuffer), array.size_bytes(), array.data(), std::move(allocator));
+        return std::make_unique<magma::StorageBuffer>(std::move(cmdBuffer), array.size() * sizeof(T), array.data(), std::move(allocator));
     }
 } // namespace utilities

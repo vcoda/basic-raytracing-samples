@@ -192,7 +192,8 @@ public:
             -1, -1, -1,
             1, 1, 1
         };
-        aabbBuffer = utilities::makeInputBuffer(positions, cmdBufferCopy, allocator);
+        aabbBuffer = std::make_unique<magma::AccelerationStructureInputBuffer>(cmdBufferCopy,
+            sizeof(VkAabbPositionsKHR), &positions, allocator);
         aabb = magma::AccelerationStructureAabbs(aabbBuffer.get());
     }
 
