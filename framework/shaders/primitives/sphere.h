@@ -17,8 +17,8 @@ vec3 sphereNormal(vec3 p)
 
 vec2 sphereTexCoord(vec3 p)
 {
-    float u = bool(dot(p.xz, p.xz)) ? 
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     float v = acos(clamp(p.y / length(p), -1., 1.)) * InvPi;
     return vec2(u, v);
 }
