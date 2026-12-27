@@ -34,7 +34,7 @@ vec2 capsuleTexCoord(vec3 p, vec3 n, float r, float hh)
     float y = clamp(p.y, -hh, hh);
     float a = asin(clamp(n.y, -1., 1.));
     float v = (y + hh + r * (HalfPi + a)) / (2 * hh + Pi * r);
-    float u = bool(dot(p.xz, p.xz)) ?
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     return vec2(u, v);
 }

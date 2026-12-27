@@ -29,8 +29,8 @@ vec3 coneNormal(vec3 p, float topRadius)
 
 vec2 coneTexCoord(vec3 p)
 {
-    float u = bool(dot(p.xz, p.xz)) ?
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     float v = fma(p.y, .5, .5);
     return vec2(u, v);
 }
@@ -76,7 +76,8 @@ vec3 cappedConeNormal(vec3 p, float capRadius)
 
 vec2 cappedConeTexCoord(vec3 p, vec3 n, float capRadius)
 {
-    if (dot(n.xz, n.xz) == 0)
+    bool cap = dot(n.xz, n.xz) == 0;
+    if (cap)
     {
         float radius = n.y > 0 ? capRadius : 1;
         if (radius > 0)

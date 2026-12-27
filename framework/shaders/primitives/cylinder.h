@@ -24,8 +24,8 @@ vec3 cylinderNormal(vec3 p)
 
 vec2 cylinderTexCoord(vec3 p)
 {
-    float u = bool(dot(p.xz, p.xz)) ?
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     float v = fma(p.y, .5, .5);
     return vec2(u, v);
 }
@@ -60,8 +60,8 @@ vec2 cappedCylinderTexCoord(vec3 p, vec3 n)
 {
     if (abs(n.y) > .5)
         return .5 * vec2(p.x, -sign(n.y) * p.z) + .5;
-    float u = bool(dot(p.xz, p.xz)) ?
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     float v = fma(p.y, .5, .5);
     return vec2(u, v);
 }

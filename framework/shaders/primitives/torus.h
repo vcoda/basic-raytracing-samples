@@ -176,8 +176,8 @@ vec3 torusNormal(vec3 p, float majorRadius)
 
 vec2 torusTexCoord(vec3 p, float majorRadius)
 {
-    float u = bool(dot(p.xz, p.xz)) ?
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     float v = atan(p.y, length(p.xz) - majorRadius) * InvTwoPi + .5;
     return vec2(u, v);
 }

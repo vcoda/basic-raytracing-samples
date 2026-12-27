@@ -82,7 +82,7 @@ vec2 roundedConeTexCoord(vec3 p, vec3 n, float a, float b,
         v = bottomArc + h * s + rb * (asin(clamp(n.y, -1., 1.)) - angle);
     else
         v = bottomArc + (p.y - y0) / s;
-    float u = bool(dot(p.xz, p.xz)) ?
-        atan(p.z, p.x) * InvTwoPi + .5 : .5;
+    bool pole = dot(p.xz, p.xz) < 1e-6;
+    float u = pole ? .5 : atan(p.z, p.x) * InvTwoPi + .5;
     return vec2(u, v * invMeridian);
 }
