@@ -7,8 +7,6 @@
 #define NOMINMAX 1
 #endif
 
-#include <vulkan/vulkan.h>
-
 #include "magma/magma.h"
 #include "utilities.h"
 

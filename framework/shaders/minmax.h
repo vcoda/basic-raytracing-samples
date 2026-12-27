@@ -1,10 +1,10 @@
 #ifndef minmax_h
 #define minmax_h
- 
+
 #ifdef AMD_TRINARY_MINMAX
 #extension GL_AMD_shader_trinary_minmax: require
 #endif
- 
+
 float min3(vec3 v)
 {
 #ifdef AMD_TRINARY_MINMAX
@@ -13,7 +13,7 @@ float min3(vec3 v)
     return min(min(v.x, v.y), v.z);
 #endif
 }
- 
+
 float max3(vec3 v)
 {
 #ifdef AMD_TRINARY_MINMAX
@@ -22,7 +22,7 @@ float max3(vec3 v)
     return max(max(v.x, v.y), v.z);
 #endif
 }
- 
+
 float mid3(vec3 v)
 {
 #ifdef AMD_TRINARY_MINMAX
@@ -31,5 +31,5 @@ float mid3(vec3 v)
     return max(min(v.x, v.y), min(max(v.x, v.y), v.z));
 #endif
 }
- 
+
 #endif // minmax_h

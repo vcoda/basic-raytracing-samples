@@ -37,8 +37,7 @@ vec3 reflectDifferential(vec3 dD, vec3 dN, vec3 N, vec3 D)
 // Section 3.1.3, Eqs. (17)-(19) - refraction
 // D' = refract(D,N,eta)
 // mu = eta * (D.N) - (D'.N)
-// dMu = (eta - eta^2 * (D.N)/(D'.N)) *
-//       ((dD.N) + (D.dN))
+// dMu = (eta - eta^2 * (D.N)/(D'.N)) * ((dD.N) + (D.dN))
 // dD' = eta * dD - (mu * dN + dMu * N)
 vec3 refractDifferential(vec3 dD, vec3 dN, vec3 N, vec3 D, vec3 Dprime, float eta)
 {

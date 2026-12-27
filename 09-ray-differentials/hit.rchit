@@ -59,7 +59,7 @@ void loadTriangle(out Vertex v0, out Vertex v1, out Vertex v2)
 }
 
 void evalSurface(out vec2 uv,
-    out vec3 dp1, out vec3 dp2, 
+    out vec3 dp1, out vec3 dp2,
     out vec2 duv1, out vec2 duv2)
 {
     Vertex v0, v1, v2;

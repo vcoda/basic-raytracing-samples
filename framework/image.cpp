@@ -58,7 +58,7 @@ std::unique_ptr<magma::ImageView> loadImage(const std::string& fileName, magma::
         VkExtent3D{(uint32_t)width, (uint32_t)height, 1}, mipLevels, allocator, enableGenerateMipmap);
     cmdBuffer->reset();
     cmdBuffer->begin(VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT);
-    {   // Load first mip
+    {   // Copy first mip
         image->copyMipWithTransition(cmdBuffer.get(), 0, 0, texels, {}, {},
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_RAY_TRACING_SHADER_BIT_KHR);
