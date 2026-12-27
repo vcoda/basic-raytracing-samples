@@ -25,7 +25,7 @@ public:
         VulkanRayTracingApp(entry, TEXT("Procedural intersection"), 512, 512)
     {
         setupView();
-        createBoundingBox();
+        createAabb();
         createAccelerationStructures();
         buildAccelerationStructures();
         setupDescriptorSet();
@@ -59,13 +59,14 @@ public:
             });
     }
 
-    void createBoundingBox()
+    void createAabb()
     {
         alignas(16) VkAabbPositionsKHR positions = {
             -1, -1, -1,
             1, 1, 1
         };
-        aabbBuffer = utilities::makeInputBuffer(positions, cmdBufferCopy, allocator);
+        aabbBuffer = std::make_unique<magma::AccelerationStructureInputBuffer>(cmdBufferCopy,
+            sizeof(VkAabbPositionsKHR), &positions, allocator);
         aabb = magma::AccelerationStructureAabbs(aabbBuffer.get());
     }
 
