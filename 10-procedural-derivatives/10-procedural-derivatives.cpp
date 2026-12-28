@@ -281,14 +281,8 @@ public:
     {
         const VkPhysicalDeviceProperties properties = physicalDevice->getProperties();
         const VkPhysicalDeviceLimits& limits = properties.limits;
-        switch ((int)floorf(limits.maxSamplerAnisotropy))
-        {
-        case 16: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicRepeat16x); break;
-        case 8: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicRepeat8x); break;
-        case 4: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicRepeat4x); break;
-        case 2: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicRepeat2x); break;
-        default: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicRepeat1x); break;
-        }
+        const magma::AnisotropicSamplerState anisotropicSampler(VK_SAMPLER_ADDRESS_MODE_REPEAT, limits.maxSamplerAnisotropy);
+        sampler = std::make_unique<magma::Sampler>(device, anisotropicSampler);
         //sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipNearestRepeat); // bi-linear
         //sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinMipLinearRepeat); // tri-linear
     }

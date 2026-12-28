@@ -215,16 +215,10 @@ public:
     {
         const VkPhysicalDeviceProperties properties = physicalDevice->getProperties();
         const VkPhysicalDeviceLimits& limits = properties.limits;
-        switch ((int)floorf(limits.maxSamplerAnisotropy))
-        {
-        case 16: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicClampToEdge16x); break;
-        case 8: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicClampToEdge8x); break;
-        case 4: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicClampToEdge4x); break;
-        case 2: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicClampToEdge2x); break;
-        default: sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipAnisotropicClampToEdge1x); break;
-        }
-        //sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipNearestClampToEdge); // bi-linear
-        //sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinMipLinearClampToEdge); // tri-linear
+        const magma::AnisotropicSamplerState anisotropicSampler(VK_SAMPLER_ADDRESS_MODE_REPEAT, limits.maxSamplerAnisotropy);
+        sampler = std::make_unique<magma::Sampler>(device, anisotropicSampler);
+        //sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinLinearMipNearestRepeat); // bi-linear
+        //sampler = std::make_unique<magma::Sampler>(device, magma::sampler::magMinMipLinearRepeat); // tri-linear
     }
 
     void createUniformBuffer()
