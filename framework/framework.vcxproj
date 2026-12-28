@@ -96,12 +96,14 @@
     <ClInclude Include="shaders\brdf\fresnel.h" />
     <ClInclude Include="shaders\brdf\ward.h" />
     <ClInclude Include="shaders\constants.h" />
-    <ClInclude Include="shaders\jacobian.h" />
     <ClInclude Include="shaders\differentials\differentials.h" />
     <ClInclude Include="shaders\differentials\payload.h" />
     <ClInclude Include="shaders\differentials\primaryRay.h" />
     <ClInclude Include="shaders\differentials\textureGrad.h" />
     <ClInclude Include="shaders\interpolate.h" />
+    <ClInclude Include="shaders\jacobians\normal.h" />
+    <ClInclude Include="shaders\jacobians\texcoord.h" />
+    <ClInclude Include="shaders\luma.h" />
     <ClInclude Include="shaders\minmax.h" />
     <ClInclude Include="shaders\ndf.h" />
     <ClInclude Include="shaders\primitives\box.h" />

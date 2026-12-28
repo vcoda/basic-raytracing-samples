@@ -22,6 +22,9 @@
     <Filter Include="Resource Files\brdf">
       <UniqueIdentifier>{5ffc1756-b01e-43a4-af53-2f4c23bf5cb3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Resource Files\jacobians">
+      <UniqueIdentifier>{f902dd0c-23b7-45ab-93a2-1dc7f855b3c6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="alignedAllocator.h">
@@ -165,8 +168,13 @@
     <ClInclude Include="shaders\brdf\disney.h">
       <Filter>Resource Files\brdf</Filter>
     </ClInclude>
-    <ClInclude Include="shaders\jacobian.h">
       <Filter>Resource Files</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\jacobians\texcoord.h">
+      <Filter>Resource Files\jacobians</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\jacobians\normal.h">
+      <Filter>Resource Files\jacobians</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

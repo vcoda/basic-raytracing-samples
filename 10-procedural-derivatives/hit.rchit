@@ -12,7 +12,7 @@
 #include "primitives/sphere.h"
 #include "primitives/sphere4.h"
 #include "primitives/torus.h"
-#include "jacobian.h"
+#include "jacobians/texcoord.h"
 #include "shader.h"
 
 void box()
