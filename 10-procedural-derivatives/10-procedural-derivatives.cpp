@@ -197,15 +197,10 @@ public:
         aabb = magma::AccelerationStructureAabbs(aabbBuffer.get());
     }
 
-    void setupInstance(Primitive primitive, const rapid::float3& position, const rapid::float3& scale)
+    void initInstance(Primitive primitive, const std::unique_ptr<magma::BottomLevelAccelerationStructure>& blas,
+        const rapid::float3& scale, const rapid::float3& pos)
     {
-        auto& instance = instanceBuffer->getInstance(primitive);
-        instance.transform = magma::TransformMatrix(scale.x, scale.y, scale.z, position.x, position.y, position.z);
-        instance.instanceCustomIndex = primitive;
-        instance.mask = 0xFF;
-        instance.instanceShaderBindingTableRecordOffset = primitive;
-        instance.flags = 0;
-        instance.accelerationStructureReference = bottomLevelAabb->getReference();
+        instanceBuffer->getInstance(primitive).init(blas, {scale.x, scale.y, scale.z, pos.x, pos.y, pos.z}, primitive, primitive);
     }
 
     void createAccelerationStructures()
@@ -221,28 +216,20 @@ public:
             VK_BUILD_ACCELERATION_STRUCTURE_PREFER_FAST_TRACE_BIT_KHR,
             allocator);
         instanceBuffer = std::make_unique<magma::AccelerationStructureInstanceBuffer<magma::AccelerationStructureInstance>>(
-            device, Primitive::Count + 1 /* plus podium */, allocator);
-        // Setup procedural primitives
-        setupInstance(Primitive::Sphere, {0.f, 1.f, 0.f}, {1.f, 1.f, 1.f});
-        setupInstance(Primitive::Box, {4.f, 1.f, 0.f}, {1.f, 1.f, 1.f});
-        setupInstance(Primitive::Torus, {3.4f, 1.05f * .28f, 2.2f}, {1.05f, 1.05f, 1.05f});
-        setupInstance(Primitive::CappedCylinder, {1.7f, .8f, 3.6f}, {.4f, .8f, .4f});
-        setupInstance(Primitive::RoundedBox, {-.6f, .68f, 4.f}, {.68f, .68f, .68f});
-        setupInstance(Primitive::CappedCone, {-2.6f, .65f, 3.f}, {.6f, .65f, .6f});
-        setupInstance(Primitive::RoundedCone, {-3.8f, .8f, 1.1f}, {.8f, .8f, .8f});
-        setupInstance(Primitive::Capsule, {-3.8f, 1.2f * (.45f + .5f), -1.1f}, {1.2f, 1.2f, 1.2f});
-        setupInstance(Primitive::Ellipsoid, {-2.6f, 1.f, -3.f}, {.8f, 1.f, .2f});
-        setupInstance(Primitive::Hexagon, {-.6f, 1.f, -4.f}, {.75f, 1.f, .75f});
-        setupInstance(Primitive::Octahedron, {1.7f, 1.f, -3.6f}, {1.f, 1.f, 1.f});
-        setupInstance(Primitive::Sphere4, {3.4f, .9f, -2.2f}, {.9f, .9f, .9f});
-        // Setup podium
-        auto& podium = instanceBuffer->getInstance(Primitive::Count);
-        podium.transform = magma::TransformMatrix();
-        podium.instanceCustomIndex = Primitive::Count;
-        podium.mask = 0xFF;
-        podium.instanceShaderBindingTableRecordOffset = Primitive::Count;
-        podium.flags = 0;
-        podium.accelerationStructureReference = bottomLevelTris->getReference();
+            device, Primitive::Count + 1 /* plus ground */, allocator);
+        initInstance(Primitive::Sphere, bottomLevelAabb, {1.f, 1.f, 1.f}, {0.f, 1.f, 0.f});
+        initInstance(Primitive::Box, bottomLevelAabb, {1.f, 1.f, 1.f}, {4.f, 1.f, 0.f});
+        initInstance(Primitive::Torus, bottomLevelAabb, {1.05f, 1.05f, 1.05f}, {3.4f, 1.05f * .28f, 2.2f});
+        initInstance(Primitive::CappedCylinder, bottomLevelAabb, {.4f, .8f, .4f}, {1.7f, .8f, 3.6f});
+        initInstance(Primitive::RoundedBox, bottomLevelAabb, {.68f, .68f, .68f}, {-.6f, .68f, 4.f});
+        initInstance(Primitive::CappedCone, bottomLevelAabb, {.6f, .65f, .6f}, {-2.6f, .65f, 3.f});
+        initInstance(Primitive::RoundedCone, bottomLevelAabb, {.8f, .8f, .8f}, {-3.8f, .8f, 1.1f});
+        initInstance(Primitive::Capsule, bottomLevelAabb, {1.2f, 1.2f, 1.2f}, {-3.8f, 1.2f * (.45f + .5f), -1.1f});
+        initInstance(Primitive::Ellipsoid, bottomLevelAabb, {.8f, 1.f, .2f}, {-2.6f, 1.f, -3.f});
+        initInstance(Primitive::Hexagon, bottomLevelAabb, {.75f, 1.f, .75f}, {-.6f, 1.f, -4.f});
+        initInstance(Primitive::Octahedron, bottomLevelAabb, {1.f, 1.f, 1.f}, {1.7f, 1.f, -3.6f});
+        initInstance(Primitive::Sphere4, bottomLevelAabb, {.9f, .9f, .9f}, {3.4f, .9f, -2.2f});
+        initInstance(Primitive::Count, bottomLevelTris, {1.f, 1.f, 1.f}, {0.f, 0.f, 0.f}); // ground
         instance = magma::AccelerationStructureInstances(instanceBuffer.get());
         topLevel = std::make_unique<magma::TopLevelAccelerationStructure>(device, instance,
             VK_ACCELERATION_STRUCTURE_BUILD_TYPE_DEVICE_KHR,
