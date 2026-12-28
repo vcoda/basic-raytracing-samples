@@ -186,18 +186,16 @@ for %%i in (
     if errorlevel 1 exit /b 1
     set "hitObjects=!hitObjects! hit_%%i.o"
 )
-
 "$(VULKAN_SDK)\Bin\spirv-link.exe" --target-env spv1.4 !hitObjects! -o hit.spv
 if errorlevel 1 exit /b 1
 "$(VULKAN_SDK)\Bin\spirv-opt.exe" --target-env=spv1.4 -O hit.spv -o hit.spv
 if errorlevel 1 exit /b 1
-
 del !hitObjects!
 endlocal</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">hit.spv</Outputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">hit.spv</Outputs>
       <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Compiling closest hit shaders...</Message>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compiling closest hit shaders</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compiling closest hit shaders...</Message>
     </CustomBuild>
     <CustomBuild Include="intersection.rint">
       <FileType>Document</FileType>
@@ -245,18 +243,16 @@ for %%i in (
     if errorlevel 1 exit /b 1
     set "intersectionObjects=!intersectionObjects! intersection_%%i.o"
 )
- 
 "$(VULKAN_SDK)\Bin\spirv-link.exe" --target-env spv1.4 !intersectionObjects! -o intersection.spv
 if errorlevel 1 exit /b 1
 "$(VULKAN_SDK)\Bin\spirv-opt.exe" --target-env=spv1.4 -O intersection.spv -o intersection.spv
 if errorlevel 1 exit /b 1
- 
 del !intersectionObjects!
 endlocal</Command>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">intersection.spv</Outputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">intersection.spv</Outputs>
       <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Compiling intersection shaders...</Message>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compiling intersection shaders</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Compiling intersection shaders...</Message>
     </CustomBuild>
     <CustomBuild Include="miss.rmiss">
       <FileType>Document</FileType>
