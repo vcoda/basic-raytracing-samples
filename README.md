@@ -209,6 +209,13 @@ using intersection shaders. Primitives are defined in normalized coordinates, an
 Each primitive has a dedicated inverse Jacobian function that allows us to transform world-space ray differentials into explicit texture coordinate gradients. 
 This enables anisotropic texture filtering on surfaces that are not defined by triangles.
 
+### [11 - Tracing ray differentials](11-tracing-ray-differentials/)
+<img src="./screenshots/11.png" height="128px" align="left">
+This sample demonstrates how to propagate ray differentials during ray tracing using the method described by Homan Igehy in his paper
+[Tracing Ray Differentials (1999)](https://graphics.stanford.edu/papers/trd)). Both position and direction derivatives of a ray with respect 
+to screen-space coordinates are propagated as ray travels through the scene. This allows to implement texture filtering not only
+for primary rays, but also for reflected and refracted rays.
+
 ## Credits
 This framework uses a few third-party libraries:
 
