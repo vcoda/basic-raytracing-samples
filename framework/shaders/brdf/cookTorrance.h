@@ -2,6 +2,7 @@
 #include "fresnel.h"
 #include "geometric.h"
 #include "diffuse.h"
+#include "../luminance.h"
 
 // Robert L. Cook, Kenneth E. Torrance:
 // A Reflectance Model for Computer Graphics (1982).
@@ -16,12 +17,13 @@
 // Lo = Li*(fd + fs)*(N.L)
 //
 // F0 - specular reflectance at normal incidence (linear RGB).
-// F0d - dielectric reflectance at normal incidence, derived from IOR.
 // F82Tint - multiplicative Fresnel tint at approximately 82 degrees.
 // albedo - diffuse reflectance weighted by non-metallic fraction.
+// Li - incident radiance from the light source (linear RGB).
+// roughness - microfacet roughness.
 vec3 cookTorranceBRDF(vec3 N, vec3 L, vec3 V,
-    vec3 F0, float F0d, vec3 F82Tint,
-    vec3 albedo, vec3 Li, float roughness)
+    vec3 F0, vec3 F82Tint, vec3 albedo, vec3 Li,
+    float roughness)
 {
     float NdL = dot(N, L);
     float NdV = dot(N, V);
@@ -63,10 +65,10 @@ vec3 cookTorranceBRDF(vec3 N, vec3 L, vec3 V,
 #if defined(FD_LAMBERT)
     vec3 fd = albedo * InvPi;
 #elif defined(FD_LAMBERT_FRESNEL)
-    float Fd = fma(1 - F0d, fresnelSchlickWeight(HdV), F0d);
-    vec3 fd = albedo * InvPi * (1 - Fd);
+    vec3 fd = albedo * InvPi * (1 - relativeLuminance(F));
 #elif defined(FD_ASHIKHMIN_SHIRLEY)
-    vec3 fd = ashikhminShirleyDiffuse(NdL, NdV, vec3(F0d), albedo);
+    float Rs = relativeLuminance(F0);
+    vec3 fd = ashikhminShirleyDiffuse(NdL, NdV, albedo, Rs);
 #elif defined(FD_OREN_NAYAR)
     vec3 fd = orenNayarDiffuse(NdL, NdV, dot(L, V), albedo, m);
 #elif defined(FD_MINNAERT)
