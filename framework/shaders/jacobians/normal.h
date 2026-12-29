@@ -109,7 +109,7 @@ mat3 torusNormalJacobian(vec3 p, vec3 n, float R)
 }
 
 // Jworld = (J - N * (N^T * J)) / |n|
-mat3 localToWorldNormalJacobian(mat3 objectJ, vec3 N, vec3 n)
+mat3 worldNormalJacobian(mat3 objectJ, vec3 N, vec3 n)
 {
     mat3 J = mat3(gl_WorldToObject3x4EXT) * objectJ * mat3(gl_WorldToObjectEXT);
     mat3 worldJ = (J - outerProduct(N, N * J)) / length(n);
