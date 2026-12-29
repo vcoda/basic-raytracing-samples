@@ -29,13 +29,22 @@ float halfCosPow5(float cosTheta)
     return pow5(1 - cosTheta * .5);
 }
 
-// Ashikhmin and Shirley (2000), Eq. (16), applied componentwise.
-// fd = 28/(23*pi)*albedo*(1-f0)*(1-(1-N.L/2)^5)*(1-(1-N.V/2)^5)
-vec3 ashikhminShirleyDiffuse(float NdL, float NdV, vec3 f0, vec3 albedo)
+// Ashikhmin and Shirley (2000), An Anisotropic Phong Light Reflection Model, Eq. (16).
+// fd = 28 * Rd / (23 * pi) * (1-Rs) * (1-(1-N.L/2)^5) * (1-(1-N.V/2)^5)
+// https://collections.lib.utah.edu/dl_files/77/ea/77eac0c124401e935d08fd9208b98c0990cb078c.pdf
+vec3 ashikhminShirleyDiffuse(float NdL, float NdV, vec3 Rd, float Rs)
 {
-    return (28./23. * InvPi) * albedo * (1 - f0) *
-        (1 - halfCosPow5(NdL)) *
-        (1 - halfCosPow5(NdV));
+    return (28./(23. * Pi)) * Rd * (1 - Rs) *
+        (1 - pow5(1 - NdL * .5)) *
+        (1 - pow5(1 - NdV * .5));
+}
+
+// Hemispherical integral of the Ashikhmin-Shirley diffuse BRDF
+// under uniform incident radiance Ia.
+// La = Ia * Rd * (1-Rs) * (1-(1-N.V/2)^5)
+vec3 ashikhminShirleyAmbient(float NdV, vec3 Rd, vec3 Ia, float Rs)
+{
+    return Ia * Rd * (1 - Rs) * (1 - pow5(1 - NdV * .5));
 }
 
 // Burley, "Physically Based Shading at Disney" (2012).
