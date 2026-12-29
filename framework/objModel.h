@@ -46,6 +46,7 @@ class ObjModel
 public:
     explicit ObjModel(const std::string& fileName,
         const std::unique_ptr<magma::CommandBuffer>& cmdBuffer,
+        const std::unique_ptr<magma::CommandBuffer>& cmdImageCopy,
         std::shared_ptr<magma::Allocator> allocator,
         bool calculateNormals = false, bool swapYZ = false);
     const std::list<ObjMesh>& getMeshes() const noexcept { return meshes; }

@@ -84,7 +84,7 @@ public:
 
     void loadModel(const std::string& fileName, bool swapYZ)
     {
-        model = std::make_unique<ObjModel>(fileName, cmdCompute, allocator, false, swapYZ);
+        model = std::make_unique<ObjModel>(fileName, cmdCompute, cmdImageCopy, allocator, false, swapYZ);
     }
 
     void createReferenceBuffer()

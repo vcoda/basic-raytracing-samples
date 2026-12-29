@@ -103,8 +103,9 @@ void ObjMesh::calculateVertexNormals(std::vector<Vertex>& vertices, const std::v
     }
 }
 
-ObjModel::ObjModel(const std::string& fileName, const std::unique_ptr<magma::CommandBuffer>& cmdBuffer,
-    std::shared_ptr<magma::Allocator> allocator, bool calculateNormals /* false */, bool swapYZ /* false */)
+ObjModel::ObjModel(const std::string& fileName, const std::unique_ptr<magma::CommandBuffer>& cmdBuffer, 
+    const std::unique_ptr<magma::CommandBuffer>& cmdImageCopy, std::shared_ptr<magma::Allocator> allocator, 
+    bool calculateNormals /* false */, bool swapYZ /* false */)
 {
     tinyobj::attrib_t attrib;
     std::vector<tinyobj::shape_t> shapes;
@@ -160,16 +161,16 @@ ObjModel::ObjModel(const std::string& fileName, const std::unique_ptr<magma::Com
         }
     }
     // Load materials
-    textureCache["blank"] = loadBlankImage(cmdBuffer, allocator);
+    textureCache["blank"] = loadBlankImage(cmdImageCopy, allocator);
     for (const tinyobj::material_t& mat: materials)
     {
         ObjMaterial material;
-        material.ambientMap = loadTexture(mat.ambient_texname, directory, cmdBuffer, allocator);
-        material.diffuseMap = loadTexture(mat.diffuse_texname, directory, cmdBuffer, allocator);
-        material.specularMap = loadTexture(mat.specular_texname, directory, cmdBuffer, allocator);
-        material.bumpMap = loadTexture(mat.bump_texname, directory, cmdBuffer, allocator);
-        material.alphaMap = loadTexture(mat.alpha_texname, directory, cmdBuffer, allocator);
-        material.reflectionMap = loadTexture(mat.reflection_texname, directory, cmdBuffer, allocator);
+        material.ambientMap = loadTexture(mat.ambient_texname, directory, cmdImageCopy, allocator);
+        material.diffuseMap = loadTexture(mat.diffuse_texname, directory, cmdImageCopy, allocator);
+        material.specularMap = loadTexture(mat.specular_texname, directory, cmdImageCopy, allocator);
+        material.bumpMap = loadTexture(mat.bump_texname, directory, cmdImageCopy, allocator);
+        material.alphaMap = loadTexture(mat.alpha_texname, directory, cmdImageCopy, allocator);
+        material.reflectionMap = loadTexture(mat.reflection_texname, directory, cmdImageCopy, allocator);
         this->materials.push_back(material);
     }
 }
