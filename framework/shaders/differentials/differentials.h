@@ -12,6 +12,14 @@ vec3 positionDifferential(vec3 dP, vec3 dD, float t)
     return fma(dD, vec3(t), dP);
 }
 
+// Section 3.3, Eq. (8) - normalization
+// D = d/|d|, l = 1/|d|
+// dD' = (dD - D*(D.dD))/|d|
+vec3 normalizeDifferential(vec3 D, vec3 dD, float l)
+{
+    return fma(D, vec3(-dot(D, dD)), dD) * l;
+}
+
 // Section 3.1.1, Eqs. (10), (12) - transfer
 // dP = V - D * (N.V)/(N.D)
 vec3 transferDifferential(vec3 V, vec3 N, vec3 D)

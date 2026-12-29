@@ -2,6 +2,7 @@
 #define primaryRay_h
 
 #include "payload.h"
+#include "differentials.h"
 
 RayDifferentials eyeRayDifferentials(vec3 d, vec3 right, vec3 up,
     out vec3 D)
@@ -11,8 +12,8 @@ RayDifferentials eyeRayDifferentials(vec3 d, vec3 right, vec3 up,
     RayDifferentials rd;
     rd.dPdx = vec3(0);
     rd.dPdy = vec3(0);
-    rd.dDdx = fma(D, vec3(-dot(D, right)), right) * invLength;
-    rd.dDdy = fma(D, vec3(-dot(D, up)), up) * invLength;
+    rd.dDdx = normalizeDifferential(D, right, invLength);
+    rd.dDdy = normalizeDifferential(D, up, invLength);
     return rd;
 }
 
