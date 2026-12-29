@@ -168,13 +168,14 @@
     <ClInclude Include="shaders\brdf\disney.h">
       <Filter>Resource Files\brdf</Filter>
     </ClInclude>
-      <Filter>Resource Files</Filter>
-    </ClInclude>
     <ClInclude Include="shaders\jacobians\texcoord.h">
       <Filter>Resource Files\jacobians</Filter>
     </ClInclude>
     <ClInclude Include="shaders\jacobians\normal.h">
       <Filter>Resource Files\jacobians</Filter>
+    </ClInclude>
+    <ClInclude Include="shaders\luminance.h">
+      <Filter>Resource Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
