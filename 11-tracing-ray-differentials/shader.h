@@ -16,6 +16,8 @@
 
 layout(location = 0) rayPayloadInEXT Payload payload;
 
+#include "trace.h"
+
 const vec3 aluminiumF0 = vec3(.913183, .921494, .924524);
 const vec3 aliminiumAlbedo = vec3(230, 233, 235)/255.;
 
@@ -73,16 +75,7 @@ void shade(vec3 normal, mat3 normalJ, float roughness)
 
     // Trace reflected ray
     ++payload.depth;
-    float tmin = 0, tmax = 100;
-    traceRayEXT(topLevel,
-        gl_RayFlagsOpaqueEXT,
-        0xFF,
-        0, // sbtRecordOffset
-        0, // sbtRecordStride
-        0, // missIndex
-        origin.xyz, tmin,
-        dir, tmax,
-        0); // payload
+    trace(topLevel, origin, dir, 0, 100);
     --payload.depth;
 
     // Mix local and reflected colors

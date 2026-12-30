@@ -8,6 +8,8 @@
 
 layout(location = 0) rayPayloadEXT Payload payload;
 
+#include "trace.h"
+
 void main()
 {
     vec3 dir;
@@ -15,17 +17,8 @@ void main()
     payload.color = vec3(0);
     payload.depth = 0;
     vec4 origin = viewInv * vec4(0, 0, 0, 1);
-    float tmin = 0.01, tmax = 100;
 
-    traceRayEXT(topLevel,
-        gl_RayFlagsOpaqueEXT,
-        0xFF, // cullMask
-        0, // sbtRecordOffset
-        0, // sbtRecordStride
-        0, // missIndex
-        origin.xyz, tmin,
-        dir, tmax,
-        0); // payload
+    trace(topLevel, origin.xyz, dir, 0.01, 100);
 
     vec3 color = sRGB(payload.color);
     imageStore(backBuffer, ivec2(gl_LaunchIDEXT.xy), vec4(color, 1));
