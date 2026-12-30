@@ -57,6 +57,8 @@ vec3 refractDifferential(vec3 dD, vec3 dN, vec3 N, vec3 D, vec3 Dprime, float et
     return eta * dD - (mu * dN + dMu * N);
 }
 
+#if !defined(NO_GL_BUILTINS)
+
 void transferRayDifferentials(inout RayDifferentials rd, vec3 N)
 {
     mat3 worldToObject = mat3(gl_WorldToObjectEXT);
@@ -110,6 +112,8 @@ void dPdxyOrtho(vec3 rox, vec3 roy, vec3 N, out vec3 dPdx, out vec3 dPdy)
     dPdx = dx - rd * dot(dx, N);
     dPdy = dy - rd * dot(dy, N);
 }
+
+#endif // !NO_GL_BUILTINS
 
 void calcTriangleDifferentials(vec3 p0, vec3 p1, vec3 p2,
      vec2 uv0, vec2 uv1, vec2 uv2,

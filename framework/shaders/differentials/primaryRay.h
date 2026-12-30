@@ -1,7 +1,7 @@
 #ifndef primaryRay_h
 #define primaryRay_h
 
-#include "payload.h"
+#define NO_GL_BUILTINS
 #include "differentials.h"
 
 RayDifferentials eyeRayDifferentials(vec3 d, vec3 right, vec3 up,
