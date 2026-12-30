@@ -177,6 +177,9 @@
     <ClInclude Include="shaders\luminance.h">
       <Filter>Resource Files</Filter>
     </ClInclude>
+    <ClInclude Include="shaders\trace.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
