@@ -80,6 +80,7 @@
     <ClInclude Include="debugOutputStream.h" />
     <ClInclude Include="image.h" />
     <ClInclude Include="indexedVertexArray.h" />
+    <ClInclude Include="md2Model.h" />
     <ClInclude Include="objModel.h" />
     <ClInclude Include="packing.h" />
     <ClInclude Include="platform.h" />
@@ -129,6 +130,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="image.cpp" />
+    <ClCompile Include="md2Model.cpp" />
     <ClCompile Include="objModel.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="rayTracingPipeline.cpp" />
