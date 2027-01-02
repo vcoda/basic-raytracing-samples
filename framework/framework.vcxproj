@@ -83,6 +83,7 @@
     <ClInclude Include="md2Model.h" />
     <ClInclude Include="objModel.h" />
     <ClInclude Include="packing.h" />
+    <ClInclude Include="pcx.h" />
     <ClInclude Include="platform.h" />
     <ClInclude Include="rayTracingPipeline.h" />
     <ClInclude Include="shaderReflectionFactory.h" />
