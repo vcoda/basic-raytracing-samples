@@ -47,8 +47,8 @@ Md2Model::Md2Model(const char *fileName, const std::unique_ptr<magma::CommandBuf
     const std::vector<Md2Frame> frames = parseFrames(aliasframes.data(), mdl.num_frames, mdl.framesize);
     // Create GPU data
     frameBuffer = std::make_unique<magma::StorageBuffer>(cmdBuffer,
-        frames.size() * sizeof(Md2Frame), frames.data(), std::move(allocator));
-    createVertexBuffer(frames.data(), mdl.num_frames, mdl.framesize, mdl.num_xyz,
+        frames.size() * sizeof(Md2Frame), frames.data(), allocator);
+    createVertexBuffer(aliasframes.data(), mdl.num_frames, mdl.framesize, mdl.num_xyz,
         cmdBuffer, allocator);
     texCoordBuffer = std::make_unique<magma::StorageBuffer>(cmdBuffer,
         st.size() * sizeof(dstvert_t), st.data(), allocator);
