@@ -28,7 +28,7 @@ public:
     const std::unique_ptr<magma::StorageBuffer>& getIndexBuffer() const { return indexBuffer; };
     const std::unique_ptr<magma::Buffer>& getBlasVertexBuffer() const noexcept { return blasVertexBuffer; }
     const std::unique_ptr<magma::BottomLevelAccelerationStructure>& getAccelerationStructure() const noexcept { return bottomLevel; }
-    void updateAccelerationStructure(const std::unique_ptr<magma::CommandBuffer>& cmdBuffer);
+    void updateAccelerationStructure(magma::lent_ptr<magma::CommandBuffer> cmdBuffer);
 
 private:
     std::vector<Md2Frame> parseFrames(const void *frames, int count, int frameSize);

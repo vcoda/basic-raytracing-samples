@@ -56,7 +56,7 @@ Md2Model::Md2Model(const char *fileName, const std::unique_ptr<magma::CommandBuf
     allocateAccelerationStructure(cmdBuffer->getDevice(), std::move(allocator));
 }
 
-void Md2Model::updateAccelerationStructure(const std::unique_ptr<magma::CommandBuffer>& cmdBuffer)
+void Md2Model::updateAccelerationStructure(magma::lent_ptr<magma::CommandBuffer> cmdBuffer)
 {
     magma::AccelerationStructureIndexedTriangles tris(
         VK_FORMAT_R32G32B32_SFLOAT, blasVertexBuffer.get(),
